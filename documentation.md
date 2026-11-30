@@ -7,7 +7,8 @@ title: Documentation
 
 1. [About](/docs/about)
 2. [F.A.Q.](/docs/faq)
-3. Components
+3. [Known issues](/docs/known-issues)
+4. Components
     1. [Aspia Router](/docs/router)
        1. [Purpose](/docs/router#purpose)
        2. [Installing](/docs/router#installing)
@@ -76,16 +77,16 @@ title: Documentation
        9. [Logs](/docs/host#logs)
        10. [Notes](/docs/host#notes)
        11. [Android](/docs/host#android)
-4. Examples
+5. Examples
     1. [Installation of Router and Relay](docs/install-router-and-relay)
     2. [Backuping Router and Relay](docs/backup-router-and-relay)
     3. [Updating Router and Relay](docs/update-router-and-relay)
     4. [Configuration for Mikrotik](/docs/mikrotik)
     5. [Configuration for iptables](/docs/iptables)
-5. Building
+6. Building
     1. [Windows](/docs/building-windows)
     2. [Linux](/docs/building-linux)
     3. [MacOS](/docs/building-macos)
-6. [Instructions for translators](/docs/translators)
-7. [Third-party components](/docs/third-party)
-8. [Bug reporting](/docs/bug-reporting)
+7. [Instructions for translators](/docs/translators)
+8. [Third-party components](/docs/third-party)
+9. [Bug reporting](/docs/bug-reporting)
