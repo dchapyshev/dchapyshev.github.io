@@ -3,9 +3,9 @@ layout: page
 title: Known issues
 ---
 
-1. [Colored spots in the remote desktop image on AMD Zen 2 processors](#zen2-colored-spots)
+1. [Processor microcode without the Zenbleed fix (CVE-2023-20593)](#zenbleed)
 
-## 1. Colored spots in the remote desktop image on AMD Zen 2 processors <a name="zen2-colored-spots"></a>
+## 1. Processor microcode without the Zenbleed fix (CVE-2023-20593) <a name="zenbleed"></a>
 
 ### Symptoms
 In a "Desktop" session, small colored spots (yellowish, bluish and others) appear in the image of the remote computer. The longer the session lasts, the more spots there are.
