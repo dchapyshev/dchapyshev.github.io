@@ -7,6 +7,35 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.6.1 (Dec 1, 2026)
+
+**Common**
+
+  * The "About" window now shows known problems of the computer that affect the work of Aspia, such as an AMD processor without the Zenbleed fix.
+  * Text typed for an Android device is now entered as text, with the keyboard layout and the input method of the Client.
+  * Linux: added support for dead keys and the Compose key.
+  * macOS: fixed non-Latin characters in formatted text transferred through the clipboard.
+  * Android: Android 13 or newer is now required.
+
+**Router**
+
+  * The period for which a device is remembered after two-factor authentication can now be set in the configuration of the Router.
+
+**Host**
+
+  * Windows: improved the reliability of typing text sent with "Paste clipboard as keystrokes".
+  * macOS: fixed typing text sent with "Paste clipboard as keystrokes".
+  * Android: fixed typing text sent from the Client.
+
+**Client**
+
+  * The "Send key combinations" option can now be switched during a session.
+  * Added the "Key combinations" menu that sends system key combinations of the remote operating system when "Send key combinations" is off.
+  * Sorting the list of Router hosts now applies to all hosts and not only to the loaded part of the list.
+  * Profiles are now managed on the separate "Profiles" tab instead of the settings.
+  * Linux: system key combinations are now sent to the remote computer.
+  * Android: the unlock screen now allows creating, renaming and deleting databases, and the database can be changed from the menu.
+
 ### Version 3.5.2 (Nov 25, 2026)
 
 **Common**

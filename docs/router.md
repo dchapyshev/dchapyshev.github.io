@@ -142,10 +142,11 @@ sections and their parameters is given below.
 
 **Section [router]**
 
-| Parameter         | Values                                | Description                                                                                                                       |
-|-------------------|---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| `seed_key`        | 128 hexadecimal characters (64 bytes) | It is automatically generated when the configuration is created. Do not change this setting unless you really need to.            |
-| `access_log_days` | Number from 1 to 365, default 45      | The number of days the records of the access log are kept. Older records are deleted automatically. A value outside the range is replaced by the nearest bound. |
+| Parameter           | Values                                | Description                                                                                                                                                                                                                                                       |
+|---------------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `seed_key`          | 128 hexadecimal characters (64 bytes) | It is automatically generated when the configuration is created. Do not change this setting unless you really need to.                                                                                                                                            |
+| `access_log_days`   | Number from 1 to 365, default 45      | The number of days the records of the access log are kept. Older records are deleted automatically. A value outside the range is replaced by the nearest bound.                                                                                                   |
+| `device_token_days` | Number from 1 to 30, default 14       | The number of days a device is remembered after two-factor authentication. The period is counted from the last sign-in from the device. When it expires, two-factor authentication is required again. A value outside the range is replaced by the nearest bound. |
 
 <br/>
 
