@@ -68,7 +68,7 @@ Current Version: <b class="latest-version"></b>
       <li>Ubuntu 22.04 or higher (x86_64)</li>
       <li>RHEL 8.10 or compatible, or higher (x86_64)</li>
       <li>macOS 13 or higher (arm64, x86_64)</li>
-      <li>Android 12 or higher (arm64)</li>
+      <li>Android 13 or higher (arm64)</li>
     </ul>
   </td>
 </tr>

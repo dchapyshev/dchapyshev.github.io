@@ -251,10 +251,11 @@ Linux
 
 Besides the main database the Router keeps auxiliary databases in the same directory:
 
-| File              | Contents                                                                                                                  |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------|
-| `access_log.db3`  | The access log. The retention period of the records is set by the `access_log_days` parameter of the [configuration file](#config-file). |
-| `email_queue.db3` | Email notifications waiting to be sent.                                                                                   |
+| File                   | Contents                                                                                                                  |
+|------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| `access_log.db3`       | The access log. The retention period of the records is set by the `access_log_days` parameter of the [configuration file](#config-file). |
+| `email_queue.db3`      | Email notifications waiting to be sent.                                                                                   |
+| `sync/<user GUID>.db3` | Synchronization data of the Clients, one file per user.                                                                   |
 
 <br/>
 

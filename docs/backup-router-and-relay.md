@@ -8,9 +8,9 @@ Backup is very important to maintain stable operation and painless data recovery
 It is recommended to perform these actions regularly or automate them based on the steps below.
 
 ## Backup with a script
-The script connects to the server over SSH as root, stops the Relay and the Router, copies the data
-base and the configuration files into a new directory named after the date and time of the backup,
-and starts the services again. The course of the backup is written to the file backup.log next to the
+The script connects to the server over SSH as root, stops the Relay and the Router, copies the
+databases, the data of the synchronization, the configuration files and the logs into a new
+directory named after the date and time of the backup, and starts the services again. The course of the backup is written to the file backup.log next to the
 copied files. The script works on Windows, Linux and macOS and can be run on a schedule, for example
 from the Task Scheduler of Windows or from cron.
 
@@ -34,20 +34,24 @@ The files are copied into a new subdirectory of the given directory, for example
 
 ```text
 <directory>\2026-09-26_23-43-21\
-  backup.log, router.db3, router.conf, host.pub, relay.pub, relay.conf
+  backup.log, router.db3, email_queue.db3, access_log.db3, router.conf, host.pub, relay.pub, relay.conf
+  sync\<user GUID>.db3
+  logs\router\*.log, logs\relay\*.log
 ```
 
-`router.db3` and `router.conf` are required, the other files are copied when they exist. The exit
-code is 0 on success and 1 otherwise.
+`router.db3` and `router.conf` are required, the other files and the directories are copied when
+they exist. The `sync` directory holds the data of the synchronization of the users of the Router,
+one file per user. The exit code is 0 on success and 1 otherwise.
 
 ```python
 #!/usr/bin/env python
-"""Backs up the router database and the router and relay configuration from a Linux server."""
+"""Backs up the router databases and the router and relay configuration from a Linux server."""
 import argparse
 import datetime
 import getpass
 import logging
 import os
+import stat
 import sys
 
 import paramiko
@@ -57,10 +61,21 @@ SERVICES = ["aspia-relay", "aspia-router"]
 # The file and whether the backup fails without it.
 FILES = [
     ("/var/lib/aspia/router.db3", True),
+    ("/var/lib/aspia/email_queue.db3", False),
+    ("/var/lib/aspia/access_log.db3", False),
     ("/etc/aspia/router.conf", True),
     ("/etc/aspia/host.pub", False),
     ("/etc/aspia/relay.pub", False),
     ("/etc/aspia/relay.conf", False),
+]
+
+# The directories whose files are copied and the subdirectories of the backup they are copied to.
+# The sync storages are copied with any -wal and -shm files next to them, so a storage left
+# unclosed by the router is restored with its journal.
+DIRS = [
+    ("/var/lib/aspia/sync", "sync"),
+    ("/var/log/aspia/router", os.path.join("logs", "router")),
+    ("/var/log/aspia/relay", os.path.join("logs", "relay")),
 ]
 
 log = logging.getLogger("backup")
@@ -96,6 +111,22 @@ def backup(client, directory, stopped):
         target = os.path.join(directory, os.path.basename(path))
         sftp.get(path, target)
         log.info("%s -> %s", path, target)
+
+    for path, name in DIRS:
+        try:
+            entries = sftp.listdir_attr(path)
+        except FileNotFoundError:
+            log.info("%s not found, skipped", path)
+            continue
+        target_dir = os.path.join(directory, name)
+        os.makedirs(target_dir, exist_ok=True)
+        count = 0
+        for entry in entries:
+            if not stat.S_ISREG(entry.st_mode):
+                continue
+            sftp.get(path + "/" + entry.filename, os.path.join(target_dir, entry.filename))
+            count += 1
+        log.info("%s -> %s (%d files)", path, target_dir, count)
     sftp.close()
 
 
@@ -174,11 +205,22 @@ aspia_router --stop
 ### 3. Go to the directory with Putty in the terminal and run the commands:
 ```bash
 ./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/router.db3 C:/backup/router.db3
+./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/email_queue.db3 C:/backup/email_queue.db3
+./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/access_log.db3 C:/backup/access_log.db3
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/router.conf C:/backup/router.conf
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/host.pub C:/backup/host.pub
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay.pub C:/backup/relay.pub
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay.conf C:/backup/relay.conf
+./pscp -r -pw <password> <user_name>@<address>:/var/lib/aspia/sync C:/backup/
+./pscp -r -pw <password> <user_name>@<address>:/var/log/aspia/router C:/backup/
+./pscp -r -pw <password> <user_name>@<address>:/var/log/aspia/relay C:/backup/
 ```
+
+The `sync` directory contains the data of the synchronization of the users. The Router creates it at
+the first synchronization request of a Client. The logs of the Router and the Relay are copied into
+the `router` and `relay` directories. If a file or a directory does not exist on the server (for
+example, `sync` before the first synchronization or the logs of the Relay when it is not installed),
+its command reports an error, and it can be skipped.
 
 Replace these lines with your real connection data:
 
@@ -188,7 +230,7 @@ Replace these lines with your real connection data:
 
 ```<password>``` - the password you use to log in.
 
-After executing these commands, the configuration files and database from the remote server will be loaded into directory ```C:/backup```.
+After executing these commands, the configuration files, the databases and the logs from the remote server will be loaded into directory ```C:/backup```.
 If you want the files to be uploaded to a different directory, then change the paths shown in the example to yours.
 
 ### 4. Start the Router and Relay services. To do this, run the commands:
