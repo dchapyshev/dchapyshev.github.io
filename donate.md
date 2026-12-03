@@ -7,7 +7,17 @@ Aspia is a free project for end users, but there are some costs to maintain it. 
 
 ## YooMoney (Yandex.Money)
 
-<iframe src="https://yoomoney.ru/quickpay/button-widget?targets=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C%20Aspia&amp;default-sum=500&amp;button-text=11&amp;yamoney-payment-type=on&amp;button-size=s&amp;button-color=orange&amp;successURL=https%3A%2F%2Faspia.org%2Fru&amp;quickpay=small&amp;account=41001133379240&amp;" width="240" height="38" frameborder="0" scrolling="no"></iframe>
+<form method="POST" action="https://yoomoney.ru/quickpay/confirm" class="form-inline">
+  <input type="hidden" name="receiver" value="41001133379240">
+  <input type="hidden" name="quickpay-form" value="button">
+  <input type="hidden" name="successURL" value="https://aspia.org/">
+  <input type="number" name="sum" value="500" min="1" step="1" class="form-control mr-2" style="width: 120px;" aria-label="Sum">
+  <select name="paymentType" class="form-control mr-2" aria-label="Payment type">
+    <option value="AC">Bank card</option>
+    <option value="PC">YooMoney wallet</option>
+  </select>
+  <button type="submit" class="btn btn-warning">Donate</button>
+</form>
 
 <br/>
 

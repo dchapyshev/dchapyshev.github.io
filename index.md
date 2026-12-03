@@ -5,8 +5,6 @@ title: Main Page
 
 <div class="bs-wrap bs-wrap-jumbotron jumbotron">
 <h1>Aspia Remote Desktop</h1>
-<a href="https://github.com/dchapyshev/aspia"><img alt="github stars" loading="lazy" src="https://img.shields.io/github/stars/dchapyshev/aspia?style=social"></a>
-<br><br>
 Free open source application for real-time desktop remote control and file transfer.
 <br><br>
 With Aspia, you can create your own NAT traversal infrastructure (using Router and Relay servers) with connection by ID or use direct connections. Aspia supports many features. Among them, detailed information about the system, task manager, audio, text chat.
