@@ -11,7 +11,7 @@ title: Aspia Router
 5. [Configuration file](#config-file)
 6. [Ports](#ports)
 7. [Data base](#db-file)
-8. [Public key](#public-key)
+8. [Public keys](#public-key)
 9. [Logs](#logs)
 10. [Command line](#command-line)
 11. [Notes](#notes)
@@ -152,33 +152,37 @@ sections and their parameters is given below.
 
 **Section [host]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                                                   |
-|--------------------|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Hosts accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                              |
-| `port`             | Number from 1 to 65535, default 8061            | The TCP port for Hosts.                                                                                                                                                                                                       |
-| `private_key`      | Hexadecimal string, required                    | The private key used for connections with Hosts. It is automatically generated when the configuration is created. Without it the listener of the Hosts is not started. Do not change this setting unless you really need to. |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Hosts who are allowed to connect to the Router.                                                                                                                                                                    |
+| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                                                      |
+|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Hosts accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                                                                 |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Hosts. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Hosts is not started. Do not change this setting unless you really need to.                                       |
+| `port`             | Number from 1 to 65535, default 8061            | The TCP port for Hosts.                                                                                                                                                                                                                                                                                                                          |
+| `private_key`      | Hexadecimal string, optional                    | The private key of the Router before version 3.7.0. It is used only for connections with Hosts configured with the key from `host.pub` (see [Public keys](#public-key)). A configuration created in version 3.7.0 or later does not contain it. If the value is not valid, the listener of the Hosts is not started. Do not change this setting. |
+| `white_list`       | Addresses separated by commas, empty by default | The list of Hosts who are allowed to connect to the Router.                                                                                                                                                                                                                                                                                      |
 
 <br/>
 
 **Section [client]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                        |
-|--------------------|-------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Clients accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started. |
-| `port`             | Number from 1 to 65535, default 8062            | The TCP port for Clients.                                                                                                                                                                          |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Clients who are allowed to connect to the Router.                                                                                                                                      |
+| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                                                                                                      |
+|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Clients accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                                                                                                               |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Clients. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Clients is not started. If it changes, the Clients warn the users that the key of the Router has changed. Do not change this setting unless you really need to. |
+| `port`             | Number from 1 to 65535, default 8062            | The TCP port for Clients.                                                                                                                                                                                                                                                                                                                                                                        |
+| `white_list`       | Addresses separated by commas, empty by default | The list of Clients who are allowed to connect to the Router.                                                                                                                                                                                                                                                                                                                                    |
 
 <br/>
 
 **Section [relay]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                                                    |
-|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Relays accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                              |
-| `port`             | Number from 1 to 65535, default 8063            | The TCP port for Relays.                                                                                                                                                                                                       |
-| `private_key`      | Hexadecimal string, required                    | The private key used for connections with Relays. It is automatically generated when the configuration is created. Without it the listener of the Relays is not started. Do not change this setting unless you really need to. |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Relays who are allowed to connect to the Router.                                                                                                                                                                   |
+| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                  |
+|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Relays accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                            |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Relays. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Relays is not started. Do not change this setting unless you really need to. |
+| `port`             | Number from 1 to 65535, default 8063            | The TCP port for Relays.                                                                                                                                                                                                                                                                                     |
+| `white_list`       | Addresses separated by commas, empty by default | The list of Relays who are allowed to connect to the Router.                                                                                                                                                                                                                                                 |
+
+The `private_key` parameter of this section is not used since version 3.7.0.
 
 <br/>
 
@@ -259,21 +263,41 @@ Besides the main database the Router keeps auxiliary databases in the same direc
 
 <br/>
 
-## 8. Public key <a name="public-key"></a>
-The Router uses two pairs of keys: one for Hosts and one for Relays. The contents of the public key
-files are needed to configure Hosts and Relays.
+## 8. Public keys <a name="public-key"></a>
+The Router uses two pairs of keys: one for Hosts and one for Relays. Their public keys are needed to
+configure Hosts and Relays: enter the contents of `host_mlkem.pub` in the settings of a
+[Host](/docs/host), and copy `relay_mlkem.pub` to each [Relay](/docs/relay).
 
-The public key files are located in the following paths:
+The public key files are located next to the [configuration file](#config-file):
 
 ```text
 Windows
-  C:\ProgramData\aspia\host.pub
-  C:\ProgramData\aspia\relay.pub
+  C:\ProgramData\aspia\host_mlkem.pub
+  C:\ProgramData\aspia\relay_mlkem.pub
 
 Linux
-  /etc/aspia/host.pub
-  /etc/aspia/relay.pub
+  /etc/aspia/host_mlkem.pub
+  /etc/aspia/relay_mlkem.pub
 ```
+
+<br/>
+**Updating from a version before 3.7.0**
+
+At the first start after the update the Router creates the new pairs of keys and writes
+`host_mlkem.pub` and `relay_mlkem.pub`. If the keys cannot be created or saved, the Router does not
+start. The previous key of the Hosts is kept, and `host.pub` remains as it is:
+  - Hosts of versions before 3.7.0 keep connecting with the key from `host.pub`.
+  - A Host of version 3.7.0 or later that is configured with the key from `host.pub` receives the new key from the Router at the first connection and uses only the new key afterwards. Nothing needs to be done on the Host.
+  - Relays work only with the new key. Copy `relay_mlkem.pub` to each Relay and restart it. `relay.pub` is no longer used.
+
+<br/>
+**WARNING!** A Host that has received the new key does not return to the previous one. If the Router
+gets other keys (a new configuration, a configuration restored from a backup made before the update
+or a return to a version before 3.7.0), such Hosts can no longer connect, and the public key has to
+be entered on each of them again.
+
+A configuration created in version 3.7.0 or later has no key that Hosts of versions before 3.7.0
+can use, so such Hosts cannot connect to this Router.
 
 <br/>
 
@@ -313,7 +337,7 @@ The Router supports the following command line arguments:
 | `--remove`                   | Removes the Router service. A running service is stopped before the removal. Administrator rights are required to execute.                                                                    |
 | `--start`                    | Starts the Router service. Administrator rights are required to execute.                                                                                                                      |
 | `--stop`                     | Stops the Router service. Administrator rights are required to execute.                                                                                                                       |
-| `--keygen`                   | Generates a pair of private and public keys and displays them in the terminal. Running the command does not affect the current configuration.                                                 |
+| `--keygen`                   | Generates a pair of keys and displays its seed (the value of `mlkem_seed`) and public key in the terminal. Running the command does not affect the current configuration.                     |
 | `--create-config`            | Creates an initial configuration, the data base and the keys. Administrator rights are required to execute.                                                                                   |
 | `--reset-otp <user>`         | Resets the two-factor authentication of the specified user. At the next connection the user passes the enrollment again. Administrator rights are required to execute.                        |
 | `--check-update`             | Checks for an update and displays the available version.                                                                                                                                      |
@@ -325,7 +349,7 @@ The Router supports the following command line arguments:
 <br/>
 
 ## 11. Notes <a name="notes"></a>
-  - Hosts and Relays connect to the Router using a public key. Hosts use the key from `host.pub`, Relays use the key from `relay.pub`.
+  - Hosts and Relays connect to the Router using a public key. Hosts use the key from `host_mlkem.pub`, Relays use the key from `relay_mlkem.pub`.
   - Clients connect using a username, a password and a code of two-factor authentication.
   - It is recommended that you set up regular backups of your configuration files and database.
   - Don't forget to add rules in your firewall to access the Router. The Router does not add rules automatically.

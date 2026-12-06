@@ -123,7 +123,7 @@ operating system when connecting (the connection can be automatically accepted o
 The **Disable Aspia shutdown** option blocks the exit command in the window of the Host, so the user cannot close the application.
 
 ### 4.3. Router tab <a name="settings-router"></a>
-On the "Router" tab you can specify parameters for connecting to the [Aspia Router](/docs/router). Enter the server address and public key and apply the settings.
+On the "Router" tab you can specify parameters for connecting to the [Aspia Router](/docs/router). Enter the server address and the public key of the Router (the contents of the file `host_mlkem.pub`, see [Public keys](/docs/router#public-key)) and apply the settings. The key from `host.pub` of a Router updated from a version before 3.7.0 also works: at the first connection the Host replaces it with the new key from the Router.
 <p align="center"><img src="/images/host-settings-router.png" width="400"/></p>
 
 ### 4.4. Users tab <a name="settings-users"></a>

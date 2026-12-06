@@ -9,9 +9,10 @@ title: Aspia Relay
 3. [Creating a configuration](#create-config)
 4. [Service](#service)
 5. [Configuration file](#config-file)
-6. [Logs](#logs)
-7. [Command line](#command-line)
-8. [Notes](#notes)
+6. [Router public key](#router-public-key)
+7. [Logs](#logs)
+8. [Command line](#command-line)
+9. [Notes](#notes)
 
 ## 1. Purpose <a name="purpose"></a>
 Passes traffic between peers (Hosts and Clients) through itself. The Relay server must have a public IP address.
@@ -59,7 +60,8 @@ Linux
 
 <br/>
 The created configuration contains the default values only. Before starting the service you have to
-specify the address of the Router, its public key and the address of the Relay for peers.
+specify the address of the Router and the address of the Relay for peers, and copy the
+[public key of the Router](#router-public-key).
 
 <br/>
 
@@ -120,11 +122,13 @@ sections and their parameters is given below.
 
 **Section [router]**
 
-| Parameter    | Values                                        | Description                                                                                                                                                                                      |
-|--------------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `address`    | Host name or IP address, 127.0.0.1 by default | The address at which the Relay connects to the Router. It can be equal to localhost (or 127.0.0.1) if the Router is installed on the same computer. The Relay does not work with an empty value. |
-| `port`       | Number from 1 to 65535, default 8063          | The port of the Router for Relays. If you did not change the port in the Router configuration file, then the parameter must be left with the default value.                                      |
-| `public_key` | Hexadecimal string, required                  | The public key of the Router. Enter here the key that is contained in the file relay.pub, which is created by the Router.                                                                        |
+| Parameter | Values                                        | Description                                                                                                                                                                                      |
+|-----------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | Host name or IP address, 127.0.0.1 by default | The address at which the Relay connects to the Router. It can be equal to localhost (or 127.0.0.1) if the Router is installed on the same computer. The Relay does not work with an empty value. |
+| `port`    | Number from 1 to 65535, default 8063          | The port of the Router for Relays. If you did not change the port in the Router configuration file, then the parameter must be left with the default value.                                      |
+
+The `public_key` parameter of this section is not used since version 3.7.0. The public key of the
+Router is read from a file, see [Router public key](#router-public-key).
 
 <br/>
 
@@ -149,7 +153,28 @@ information on how to do this.
 
 <br/>
 
-## 6. Logs <a name="logs"></a>
+## 6. Router public key <a name="router-public-key"></a>
+The Relay connects to the Router with the public key from the file `relay_mlkem.pub`, which is
+created by the Router (see [Public keys](/docs/router#public-key)). Copy this file next to the
+configuration file of the Relay:
+
+```text
+Windows
+  C:\ProgramData\aspia\relay_mlkem.pub
+
+Linux
+  /etc/aspia/relay_mlkem.pub
+```
+
+<br/>
+If the Relay is installed on the same computer as the Router, the file is already in place.
+
+The Relay reads the file at startup. If the file is missing or contains an invalid key, the Relay
+does not connect to the Router. After copying the file, restart the Relay service.
+
+<br/>
+
+## 7. Logs <a name="logs"></a>
 By default the Relay writes the log to files. To configure the Relay logging parameters, use the
 following recommendations:
   - To set the log level, declare an environment variable ASPIA_LOG_LEVEL with a value from 0 to 4 (0 - trace, 1 - info, 2 - warning, 3 - error, 4 - fatal). Decreasing the value increases the number of messages in the log.
@@ -176,7 +201,7 @@ sudo journalctl -u aspia-relay
 
 <br/>
 
-## 7. Command line <a name="command-line"></a>
+## 8. Command line <a name="command-line"></a>
 The Relay supports the following command line arguments:
 
 | Argument                     | Description                                                                                                                                                                                  |
@@ -194,7 +219,7 @@ The Relay supports the following command line arguments:
 
 <br/>
 
-## 8. Notes <a name="notes"></a>
+## 9. Notes <a name="notes"></a>
   - Don't forget to add rules in your firewall to access the Relay. The Relay does not add rules automatically.
   - When uninstalling, the Relay does not delete its configuration files.
   - After changing the configuration files, you must restart the Relay service. The Relay reads the configuration at startup!

@@ -34,7 +34,8 @@ The files are copied into a new subdirectory of the given directory, for example
 
 ```text
 <directory>\2026-09-26_23-43-21\
-  backup.log, router.db3, email_queue.db3, access_log.db3, router.conf, host.pub, relay.pub, relay.conf
+  backup.log, router.db3, email_queue.db3, access_log.db3, router.conf, host.pub, relay.pub,
+  host_mlkem.pub, relay_mlkem.pub, relay.conf
   sync\<user GUID>.db3
   logs\router\*.log, logs\relay\*.log
 ```
@@ -66,6 +67,8 @@ FILES = [
     ("/etc/aspia/router.conf", True),
     ("/etc/aspia/host.pub", False),
     ("/etc/aspia/relay.pub", False),
+    ("/etc/aspia/host_mlkem.pub", False),
+    ("/etc/aspia/relay_mlkem.pub", False),
     ("/etc/aspia/relay.conf", False),
 ]
 
@@ -210,6 +213,8 @@ aspia_router --stop
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/router.conf C:/backup/router.conf
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/host.pub C:/backup/host.pub
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay.pub C:/backup/relay.pub
+./pscp -pw <password> <user_name>@<address>:/etc/aspia/host_mlkem.pub C:/backup/host_mlkem.pub
+./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay_mlkem.pub C:/backup/relay_mlkem.pub
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay.conf C:/backup/relay.conf
 ./pscp -r -pw <password> <user_name>@<address>:/var/lib/aspia/sync C:/backup/
 ./pscp -r -pw <password> <user_name>@<address>:/var/log/aspia/router C:/backup/
