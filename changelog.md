@@ -7,6 +7,26 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.7.1 (Dec 7, 2026)
+
+**Common**
+
+  * Connections are now protected with post-quantum encryption.
+  * Updates are now signed with a post-quantum signature.
+  * An own update server now needs a new key. A key entered in an earlier version no longer works.
+
+**Host**
+
+  * Fixed the "Block remote input" option being ignored at the start of a session.
+
+**Client**
+
+  * Added the "Reconnect" button to session windows after the connection is lost.
+  * File transfer now opens the folders that were open when the window was last closed.
+  * Administrators can now manage hosts in "Spaces".
+  * Hosts in "Unapproved Hosts" can now be removed.
+  * macOS: fixed leaving full screen and minimizing a session window in full screen.
+
 ### Version 3.6.1 (Dec 1, 2026)
 
 **Common**
