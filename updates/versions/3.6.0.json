@@ -1,6 +1,7 @@
 {
   "format": 1,
   "version": "3.6.0",
+  "channel": "alpha",
   "description": "Aspia 3.6.0 alpha release.",
   "path": "https://github.com/dchapyshev/aspia/releases/download/v3.6.0",
   "packages": {

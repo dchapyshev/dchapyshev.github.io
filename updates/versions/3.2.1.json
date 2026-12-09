@@ -1,6 +1,7 @@
 {
   "format": 1,
   "version": "3.2.1",
+  "channel": "alpha",
   "description": "Aspia 3.2.1 alpha release.",
   "path": "https://github.com/dchapyshev/aspia/releases/download/v3.2.1",
   "packages": {
