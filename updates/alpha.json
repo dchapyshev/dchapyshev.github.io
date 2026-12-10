@@ -1,7 +1,7 @@
 {
   "format": 1,
   "targets": {
-    "latest": "3.7.1"
+    "latest": "3.8.0"
   },
   "updates": [
     {"source": "3.0.12", "target": "3.3.5"},
@@ -51,6 +51,7 @@
     {"source": "3.6.0", "target": "@latest"},
     {"source": "3.6.1", "target": "@latest"},
     {"source": "3.7.0", "target": "@latest"},
-    {"source": "3.7.1", "target": "@latest"}
+    {"source": "3.7.1", "target": "@latest"},
+    {"source": "3.8.0", "target": "@latest"}
   ]
 }
