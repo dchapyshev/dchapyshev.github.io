@@ -12,15 +12,16 @@ title: Aspia Router
 6. [Ports](#ports)
 7. [Data base](#db-file)
 8. [Public keys](#public-key)
-9. [Logs](#logs)
-10. [Command line](#command-line)
-11. [Notes](#notes)
+9. [Updates](#updates)
+10. [Logs](#logs)
+11. [Command line](#command-line)
+12. [Notes](#notes)
 
 ## 1. Purpose <a name="purpose"></a>
 The Router is the central server of an installation. It gives IDs to the Hosts, stores the list of
 the computers and the accounts of the users, and allows the peers (Hosts and Clients) to find each
-other and to agree on how they will bypass NAT. The Router is managed from the
-[Client](/docs/client#router-manage).
+other and to agree on how they will bypass NAT. It also distributes [updates](#updates). The Router is
+managed from the [Client](/docs/client#router-manage).
 
 The Router server must have a public IP address. Router and Relay can only work together. Don't
 forget to install Relay.
@@ -212,6 +213,21 @@ notifications to its users. A notification is sent only to a user who has an ema
 
 <br/>
 
+**Section [update_mirror]**
+
+The section contains the parameters of [updates](#updates).
+
+| Parameter                | Values                                        | Description                                                                                                                                                                                        |
+|--------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface`       | IPv4 or IPv6 address, empty by default        | Interface address on which the listener of the updates accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started. |
+| `port`                   | Number from 1 to 65535, default 8064          | The TCP port for updates.                                                                                                                                                                          |
+| `least_stable_channel`   | `stable`, `beta` or `alpha`, default `stable` | The least stable update channel used by the Router. The more stable channels are used as well. An unknown value is replaced by `stable`.                                                           |
+| `check_interval_hours`   | Number from 1 to 24, default 24               | The interval in hours between the checks for updates. A value outside the range is replaced by the nearest bound.                                                                                  |
+| `max_concurrent_updates` | Number from 1 to 10, default 3                | The maximum number of updates performed at the same time. A value outside the range is replaced by the nearest bound.                                                                              |
+| `offline`                | `1` or `0` (`true` or `false`), default `0`   | If enabled, the Router does not download updates and takes them from a directory on the server (see [Updates](#updates)).                                                                          |
+
+<br/>
+
 **White lists.** A white list can contain IP addresses and subnets separated by commas, for example
 `192.168.1.10,10.0.0.0/8`. If the list is empty, then connections from all peers of this type are
 allowed. If the list contains items, then only the peers specified in it can connect. Entries that
@@ -227,6 +243,7 @@ The Router listens on several ports. Each type of a peer has its own listener:
 | 8061 | TCP      | Hosts                |
 | 8062 | TCP      | Clients              |
 | 8063 | TCP      | Relays               |
+| 8064 | TCP      | Updates              |
 | 8065 | UDP      | Built-in STUN server |
 
 <br/>
@@ -260,6 +277,7 @@ Besides the main database the Router keeps auxiliary databases in the same direc
 | `access_log.db3`       | The access log. The retention period of the records is set by the `access_log_days` parameter of the [configuration file](#config-file). |
 | `email_queue.db3`      | Email notifications waiting to be sent.                                                                                   |
 | `sync/<user GUID>.db3` | Synchronization data of the Clients, one file per user.                                                                   |
+| `updates.db3`          | The versions approved for distribution.                                                                                   |
 
 <br/>
 
@@ -301,7 +319,48 @@ can use, so such Hosts cannot connect to this Router.
 
 <br/>
 
-## 9. Logs <a name="logs"></a>
+## 9. Updates <a name="updates"></a>
+The Router downloads updates and distributes the versions approved by an administrator. The
+parameters are set in the `[update_mirror]` section of the [configuration file](#config-file).
+
+<br/>
+**Router without access to the Internet**
+
+Set the `offline` parameter to `1` and restart the Router. It will take the updates from the following
+directory:
+
+```text
+Windows
+  C:\ProgramData\aspia\updates
+
+Linux
+  /var/lib/aspia/updates
+```
+
+<br/>
+To prepare the updates:
+
+  1. Download `https://aspia.org/updates/stable.json` and `https://aspia.org/updates/stable.json.signatures`. If `least_stable_channel` is `beta`, also download `beta.json` and `beta.json.signatures`. If it is `alpha`, also download these files of both channels, `beta` and `alpha`.
+  2. Find the versions in the downloaded JSON files: the value of `latest` and all the versions in `target`. Versions newer than the Router are not needed.
+  3. For each version download `https://aspia.org/updates/versions/<version>.json` and `https://aspia.org/updates/versions/<version>.json.signatures`.
+  4. For each version download all the installation packages of the Host, the Client and the Relay from the [releases](https://github.com/dchapyshev/aspia/releases) page.
+  5. Place the files in the directory as follows:
+
+```text
+updates/
+  stable.json
+  stable.json.signatures
+  versions/
+    <version>.json
+    <version>.json.signatures
+  files/
+    <version>/
+      <installation packages>
+```
+
+<br/>
+
+## 10. Logs <a name="logs"></a>
 The Router writes the log to files. Logging to stdout is disabled by default. The logging parameters
 are changed by the following environment variables:
   - ASPIA_LOG_LEVEL sets the log level with a value from 0 to 4 (0 - trace, 1 - info, 2 - warning, 3 - error, 4 - fatal). Default 1. Decreasing the value increases the number of messages in the log.
@@ -328,7 +387,7 @@ sudo journalctl -u aspia-router
 
 <br/>
 
-## 10. Command line <a name="command-line"></a>
+## 11. Command line <a name="command-line"></a>
 The Router supports the following command line arguments:
 
 | Argument                     | Description                                                                                                                                                                                   |
@@ -348,7 +407,7 @@ The Router supports the following command line arguments:
 
 <br/>
 
-## 11. Notes <a name="notes"></a>
+## 12. Notes <a name="notes"></a>
   - Hosts and Relays connect to the Router using a public key. Hosts use the key from `host_mlkem.pub`, Relays use the key from `relay_mlkem.pub`.
   - Clients connect using a username, a password and a code of two-factor authentication.
   - It is recommended that you set up regular backups of your configuration files and database.

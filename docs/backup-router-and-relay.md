@@ -34,8 +34,8 @@ The files are copied into a new subdirectory of the given directory, for example
 
 ```text
 <directory>\2026-09-26_23-43-21\
-  backup.log, router.db3, email_queue.db3, access_log.db3, router.conf, host.pub, relay.pub,
-  host_mlkem.pub, relay_mlkem.pub, relay.conf
+  backup.log, router.db3, email_queue.db3, access_log.db3, updates.db3, router.conf, host.pub,
+  relay.pub, host_mlkem.pub, relay_mlkem.pub, relay.conf
   sync\<user GUID>.db3
   logs\router\*.log, logs\relay\*.log
 ```
@@ -64,6 +64,7 @@ FILES = [
     ("/var/lib/aspia/router.db3", True),
     ("/var/lib/aspia/email_queue.db3", False),
     ("/var/lib/aspia/access_log.db3", False),
+    ("/var/lib/aspia/updates.db3", False),
     ("/etc/aspia/router.conf", True),
     ("/etc/aspia/host.pub", False),
     ("/etc/aspia/relay.pub", False),
@@ -210,6 +211,7 @@ aspia_router --stop
 ./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/router.db3 C:/backup/router.db3
 ./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/email_queue.db3 C:/backup/email_queue.db3
 ./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/access_log.db3 C:/backup/access_log.db3
+./pscp -pw <password> <user_name>@<address>:/var/lib/aspia/updates.db3 C:/backup/updates.db3
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/router.conf C:/backup/router.conf
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/host.pub C:/backup/host.pub
 ./pscp -pw <password> <user_name>@<address>:/etc/aspia/relay.pub C:/backup/relay.pub
