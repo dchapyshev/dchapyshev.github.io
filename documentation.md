@@ -85,10 +85,11 @@ title: Documentation
     3. [Updating Router and Relay](docs/update-router-and-relay)
     4. [Configuration for Mikrotik](/docs/mikrotik)
     5. [Configuration for iptables](/docs/iptables)
-6. Building
+6. [Update mirror](/docs/update-mirror)
+7. Building
     1. [Windows](/docs/building-windows)
     2. [Linux](/docs/building-linux)
     3. [MacOS](/docs/building-macos)
-7. [Instructions for translators](/docs/translators)
-8. [Third-party components](/docs/third-party)
-9. [Bug reporting](/docs/bug-reporting)
+8. [Instructions for translators](/docs/translators)
+9. [Third-party components](/docs/third-party)
+10. [Bug reporting](/docs/bug-reporting)

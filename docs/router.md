@@ -326,8 +326,8 @@ parameters are set in the `[update_mirror]` section of the [configuration file](
 <br/>
 **Router without access to the Internet**
 
-Set the `offline` parameter to `1` and restart the Router. It will take the updates from the following
-directory:
+Set the `offline` parameter to `1` and restart the Router. It will take the updates from an
+[update mirror](/docs/update-mirror) in the following directory:
 
 ```text
 Windows
@@ -338,25 +338,10 @@ Linux
 ```
 
 <br/>
-To prepare the updates:
-
-  1. Download `https://aspia.org/updates/stable.json` and `https://aspia.org/updates/stable.json.signatures`. If `least_stable_channel` is `beta`, also download `beta.json` and `beta.json.signatures`. If it is `alpha`, also download these files of both channels, `beta` and `alpha`.
-  2. Find the versions in the downloaded JSON files: the value of `latest` and all the versions in `target`. Versions newer than the Router are not needed.
-  3. For each version download `https://aspia.org/updates/versions/<version>.json` and `https://aspia.org/updates/versions/<version>.json.signatures`.
-  4. For each version download all the installation packages of the Host, the Client and the Relay from the [releases](https://github.com/dchapyshev/aspia/releases) page.
-  5. Place the files in the directory as follows:
-
-```text
-updates/
-  stable.json
-  stable.json.signatures
-  versions/
-    <version>.json
-    <version>.json.signatures
-  files/
-    <version>/
-      <installation packages>
-```
+The mirror must contain:
+  - the files of the channel specified in `least_stable_channel` and of all the more stable channels;
+  - all the versions specified in `latest` and `target` of these files, except the versions newer than the Router;
+  - all the installation packages of the Host, the Client and the Relay of each version.
 
 <br/>
 
