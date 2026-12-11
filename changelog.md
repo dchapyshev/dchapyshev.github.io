@@ -7,6 +7,27 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.8.3 (Dec 11, 2026)
+
+**Common**
+
+  * An own update server must now be a mirror of the official updates. A key of its own is no longer supported.
+
+**Router**
+
+  * The Router now updates its Hosts to the versions approved by an administrator.
+
+**Host**
+
+  * A Host connected to a Router no longer updates by itself.
+  * macOS: disabling the desktop wallpaper is no longer supported.
+
+**Client**
+
+  * Added the "Updates" section for Routers.
+  * Administrators can now choose the update channel for Router hosts.
+  * Fixed endless errors in "File Transfer" when a folder becomes unavailable.
+
 ### Version 3.7.1 (Dec 7, 2026)
 
 **Common**
