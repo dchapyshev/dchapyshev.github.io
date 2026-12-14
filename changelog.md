@@ -17,6 +17,7 @@ The change log for versions 1.x is available [here](/changelog-1.x).
 
 **Router**
 
+  * The Router now downloads updates only for Hosts.
   * The update server and the update channel are now set in the configuration file.
 
 **Relay**
