@@ -1,8 +1,8 @@
 {
   "format": 1,
   "version": "3.9.1",
-  "channel": "beta",
-  "description": "Aspia 3.9.1 beta release.",
+  "channel": "stable",
+  "description": "Aspia 3.9.1 stable release.",
   "path": "https://github.com/dchapyshev/aspia/releases/download/v3.9.1",
   "packages": {
     "host": {

@@ -19,9 +19,11 @@ aspia_router --install-update
 aspia_relay --install-update
 ```
 
-The update is taken from the stable channel; another channel is selected with the
-`--update-channel beta` or `--update-channel alpha` argument. The `--check-update` argument only
-checks whether an update is available.
+The update server and the channel are set in the `[update]` section of the configuration file of the
+[Router](/docs/router#config-file) and the [Relay](/docs/relay#config-file). By default, the update
+is taken from the stable channel of the official server. Another channel can be selected for one
+run with the `--update-channel beta` or `--update-channel alpha` argument. The `--check-update`
+argument only checks whether an update is available.
 
 <br/>
 

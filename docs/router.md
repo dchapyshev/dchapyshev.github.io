@@ -213,6 +213,15 @@ notifications to its users. A notification is sent only to a user who has an ema
 
 <br/>
 
+**Section [update]**
+
+| Parameter | Values                                        | Description                                                                                                                                                                                                                                      |
+|-----------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | URL, empty by default                         | The address of the server from which the Router downloads updates, for example an [update mirror](/docs/update-mirror). Specify an empty value to use the official server.                                                                       |
+| `channel` | `stable`, `beta` or `alpha`, default `stable` | The update channel of the Router itself, used by the `--check-update` and `--install-update` commands. The channels of the updates distributed by the Router are set in the `[update_mirror]` section. An unknown value is replaced by `stable`. |
+
+<br/>
+
 **Section [update_mirror]**
 
 The section contains the parameters of [updates](#updates).
@@ -321,7 +330,8 @@ can use, so such Hosts cannot connect to this Router.
 
 ## 9. Updates <a name="updates"></a>
 The Router downloads updates and distributes the versions approved by an administrator. The
-parameters are set in the `[update_mirror]` section of the [configuration file](#config-file).
+parameters are set in the `[update_mirror]` section of the [configuration file](#config-file), the
+server from which the updates are downloaded is set in the `[update]` section.
 
 <br/>
 **Router without access to the Internet**
@@ -341,7 +351,7 @@ Linux
 The mirror must contain:
   - the files of the channel specified in `least_stable_channel` and of all the more stable channels;
   - all the versions specified in `latest` and `target` of these files, except the versions newer than the Router;
-  - all the installation packages of the Host, the Client and the Relay of each version.
+  - all the installation packages of the Host of each version.
 
 <br/>
 
@@ -386,7 +396,7 @@ The Router supports the following command line arguments:
 | `--reset-otp <user>`         | Resets the two-factor authentication of the specified user. At the next connection the user passes the enrollment again. Administrator rights are required to execute.                        |
 | `--check-update`             | Checks for an update and displays the available version.                                                                                                                                      |
 | `--install-update`           | Downloads and installs the available update. Administrator rights are required to execute.                                                                                                    |
-| `--update-channel <channel>` | The channel for `--check-update` and `--install-update`: `stable`, `beta` or `alpha`. Default `stable`.                                                                                       |
+| `--update-channel <channel>` | The channel for `--check-update` and `--install-update` instead of the `channel` parameter of the `[update]` section: `stable`, `beta` or `alpha`.                                            |
 | `--version`                  | Displays the version of the application.                                                                                                                                                      |
 | `--help`                     | Displays help about command line arguments.                                                                                                                                                   |
 

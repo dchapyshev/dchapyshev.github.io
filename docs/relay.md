@@ -153,6 +153,15 @@ information on how to do this.
 
 <br/>
 
+**Section [update]**
+
+| Parameter | Values                                        | Description                                                                                                                                                               |
+|-----------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | URL, empty by default                         | The address of the server from which the Relay downloads updates, for example an [update mirror](/docs/update-mirror). Specify an empty value to use the official server. |
+| `channel` | `stable`, `beta` or `alpha`, default `stable` | The update channel used by the `--check-update` and `--install-update` commands. An unknown value is replaced by `stable`.                                                |
+
+<br/>
+
 ## 6. Router public key <a name="router-public-key"></a>
 The Relay connects to the Router with the public key from the file `relay_mlkem.pub`, which is
 created by the Router (see [Public keys](/docs/router#public-key)). Copy this file next to the
@@ -213,7 +222,7 @@ The Relay supports the following command line arguments:
 | `--create-config`            | Creates an initial configuration. Administrator rights are required to execute.                                                                                                              |
 | `--check-update`             | Checks for an update and displays the available version.                                                                                                                                     |
 | `--install-update`           | Downloads and installs the available update. Administrator rights are required to execute.                                                                                                   |
-| `--update-channel <channel>` | The channel for `--check-update` and `--install-update`: `stable`, `beta` or `alpha`. Default `stable`.                                                                                      |
+| `--update-channel <channel>` | The channel for `--check-update` and `--install-update` instead of the `channel` parameter of the `[update]` section: `stable`, `beta` or `alpha`.                                           |
 | `--version`                  | Displays the version of the application.                                                                                                                                                     |
 | `--help`                     | Displays help about command line arguments.                                                                                                                                                  |
 

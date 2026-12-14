@@ -4,7 +4,8 @@ title: Update mirror
 ---
 
 An update mirror is a copy of the official updates on your own server. Hosts and Clients of version
-3.8.0 or later can receive updates from it instead of the official server.
+3.8.0 or later, Routers and Relays of version 3.9.1 or later can receive updates from it instead of
+the official server.
 
 The files of the updates are digitally signed and must be copied without changes.
 
@@ -28,7 +29,7 @@ To prepare the files:
   1. Download `https://aspia.org/updates/<channel>.json` and `https://aspia.org/updates/<channel>.json.signatures` for each update channel used: `stable`, `beta` or `alpha`.
   2. Find the required versions in the `<channel>.json` files. `source` is the installed version, `target` is the version it is updated to. The value `@latest` means the version specified in `latest`.
   3. For each required version download `https://aspia.org/updates/versions/<version>.json` and `https://aspia.org/updates/versions/<version>.json.signatures`.
-  4. For each required version download the installation packages of the Host and the Client for the operating systems used from the [releases](https://github.com/dchapyshev/aspia/releases) page.
+  4. For each required version download the installation packages of the applications updated from the mirror for the operating systems used from the [releases](https://github.com/dchapyshev/aspia/releases) page.
 
 <br/>
 The files of the channels and versions (steps 1 and 3) can also be obtained from the
@@ -61,7 +62,4 @@ Enter the address of the mirror in the settings of the application:
 | Host                       | The **Update server** field on the **Updates** tab. It is not available if the Host is connected to a Router. |
 | Client                     | The **Change Update Server...** button on the **Update** page.                                                |
 | Host and Client on Android | The **Update server** field in the **Updates** section.                                                       |
-
-<br/>
-The `--check-update` and `--install-update` commands of the Router and the Relay always use the
-official server.
+| Router and Relay           | The `address` parameter of the `[update]` section of the configuration file.                                  |
