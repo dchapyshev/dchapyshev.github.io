@@ -44,7 +44,7 @@ DEB packages are for Ubuntu and Debian, RPM packages for RHEL and compatible dis
 
 ## Android
 
-| Component | arm64 |
+| Component | ARM64 |
 | --- | --- |
 | Client | [Download](https://github.com/dchapyshev/aspia/releases/latest#client/android/arm64/apk) |
 | Host | [Download](https://github.com/dchapyshev/aspia/releases/latest#host/android/arm64/apk) |
