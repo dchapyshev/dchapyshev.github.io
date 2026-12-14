@@ -7,6 +7,28 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.9.1 (Dec 14, 2026)
+
+**Common**
+
+  * Added builds for Windows and Linux on ARM64 processors.
+  * Linux: fixed incoming connections when IPv6 is disabled in the system.
+  * Android: the applications no longer update themselves.
+
+**Router**
+
+  * The update server and the update channel are now set in the configuration file.
+
+**Relay**
+
+  * The update server and the update channel are now set in the configuration file.
+
+**Client**
+
+  * Added connecting to a host from the command line by its ID or address. The session opens without the main window.
+  * A database can now be marked as the "Default database" in the unlock window. Connections by ID from the command line use it.
+  * The update settings now apply to all users of the computer and are changed with administrator rights.
+
 ### Version 3.8.3 (Dec 11, 2026)
 
 **Common**
