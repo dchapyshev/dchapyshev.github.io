@@ -85,7 +85,8 @@ If you install the applications from Google Play, Google processes data under it
 [privacy policy](https://policies.google.com/privacy).
 
 ### Children
-The applications are not directed to children.
+The applications are general-purpose tools and are not designed specifically for children. The developer does
+not receive any personal data from the applications, including data of children.
 
 ### Changes
 If this policy changes, the new version is published on this page with a new date.
