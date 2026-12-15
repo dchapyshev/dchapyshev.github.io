@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "version": "3.9.2",
+  "channel": "stable",
+  "description": "Aspia 3.9.2 stable release.",
+  "path": "https://github.com/dchapyshev/aspia/releases/download/v3.9.2",
+  "packages": {
+    "host": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.9.2-x86_64.msi",
+            "sha256": "a02aacbbe1415cc6cb5e72f40039d734b7bf266e18402fa253140cc9295a1680"
+          }
+        ],
+        "x86": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.9.2-x86.msi",
+            "sha256": "7dec372c1ad2614690476650910511ac689fbf28155a5bc861348f6e8f4b9187"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.9.2-arm64.msi",
+            "sha256": "1221cdc66e44bdce7ee9f990ca6496c5919cabf39ff32408ac8b316fe93593d0"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-host-3.9.2-x86_64.deb",
+            "sha256": "ee6c26dc6a379a571ea3a7f1870a3f632bb597e3b1c1b40764e6355cbc822a13"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-host-3.9.2-x86_64.rpm",
+            "sha256": "e57d4ab681064cb2e4a03b7206a48f1945f3688c5f04ab72c2f3c9867f000619"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-host-3.9.2-arm64.deb",
+            "sha256": "1e92d1290e10943118b6cec1774648482df1925b75a917c1b640ee040e51bec4"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-host-3.9.2-arm64.rpm",
+            "sha256": "423d5123224862798cd300a2965384cbc57802e46aa2cafe20e0be45b719214b"
+          }
+        ]
+      },
+      "macosx": {
+        "x86_64": [
+          {
+            "format": "pkg",
+            "file": "aspia-host-3.9.2-universal.pkg",
+            "sha256": "032a8d40aed678e6b36f1d4bdf55ce58cdb367039c79194ea40333c20ed1ce6b"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "pkg",
+            "file": "aspia-host-3.9.2-universal.pkg",
+            "sha256": "032a8d40aed678e6b36f1d4bdf55ce58cdb367039c79194ea40333c20ed1ce6b"
+          }
+        ]
+      }
+    },
+    "client": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-client-3.9.2-x86_64.msi",
+            "sha256": "6205333756c629522fbbc40cc343acacde9eb81161bada0d547c4358d1ce475c"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-client-3.9.2-arm64.msi",
+            "sha256": "2c1108783a3fd1696b6cd8f1d37236f8aaa7b7b3fcd15625a292b7c8af47d549"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-client-3.9.2-x86_64.deb",
+            "sha256": "c3472226afa761fcb5945ec2a94e30ec457cddd9d234e5089b162ec1c909579d"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-client-3.9.2-x86_64.rpm",
+            "sha256": "0024a75e5869eff8cf793e9a1ee63bb6a36a535bbd667f5a53ded640662981c9"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-client-3.9.2-arm64.deb",
+            "sha256": "46f9136b496c4703147728796a1a471bc064086916e6f7df50e152c0692bf4c4"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-client-3.9.2-arm64.rpm",
+            "sha256": "2100daed3915e0cf7f015ff64b0e5c6e30e080434200acfb24f11846657e5841"
+          }
+        ]
+      },
+      "macosx": {
+        "x86_64": [
+          {
+            "format": "pkg",
+            "file": "aspia-client-3.9.2-universal.pkg",
+            "sha256": "ad8002a369329cde24c0f9f97fdd350592e447c467e7e6ca8a4f5aa2149ac563"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "pkg",
+            "file": "aspia-client-3.9.2-universal.pkg",
+            "sha256": "ad8002a369329cde24c0f9f97fdd350592e447c467e7e6ca8a4f5aa2149ac563"
+          }
+        ]
+      }
+    },
+    "router": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-router-3.9.2-x86_64.msi",
+            "sha256": "b3c15c18653141d864c9bbb65c84c6b97497a108e617cf2de677dcc055db60a9"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-router-3.9.2-arm64.msi",
+            "sha256": "75e51c697182ad6e8ad74b1fde96fe8c84dde23a7424c765c6f0eaad6e8afd89"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-router-3.9.2-x86_64.deb",
+            "sha256": "097b367ec156517f45b44a32ad4e0db4052a4b69ecb42b69c760ffd4fa50e836"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-router-3.9.2-x86_64.rpm",
+            "sha256": "88c70e07bac902b729d3512960aabd896a501dab7977b8296117696fd2e6eae8"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-router-3.9.2-arm64.deb",
+            "sha256": "f743f87d141c4c9c2937a2dbd0e3c892838777e38365a0e7e4d4dd918b87deb3"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-router-3.9.2-arm64.rpm",
+            "sha256": "273154d547e6f87d7403a007906e940dd89caff6aa3179ab866b2e140b003d19"
+          }
+        ]
+      }
+    },
+    "relay": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-relay-3.9.2-x86_64.msi",
+            "sha256": "2a42d8c34b7edf6dd5b2cbf0a92f298bc40de6225594771e75b0d64b4acb0528"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-relay-3.9.2-arm64.msi",
+            "sha256": "7ce15d1b9f204c15f2ca821ba05336c4d6a61ed66d81988c5161c39289f5b22e"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-relay-3.9.2-x86_64.deb",
+            "sha256": "85c4832262d1da4e234b5901b45a49dd2055f7bd86715d222ff1c4ca23a2d4a2"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-relay-3.9.2-x86_64.rpm",
+            "sha256": "57a3c713244a694c1c3f95d2dc089e54a51952c53cdb54a42d2e524bdfa96755"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-relay-3.9.2-arm64.deb",
+            "sha256": "91d31ae8c933b4a8044981969298169dd678a2ed4559aab3ad45283ea29b6943"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-relay-3.9.2-arm64.rpm",
+            "sha256": "53f2ca7927c514c2b67d4e58095ee7ab575c68c9cb7caef4d59f357dc17c9222"
+          }
+        ]
+      }
+    }
+  }
+}

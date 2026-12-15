@@ -7,6 +7,22 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.9.2 (Dec 15, 2026)
+
+**Common**
+
+  * Android: added a link to the privacy policy.
+
+**Host**
+
+  * Android: added an explanation of how the accessibility service is used, shown before it is turned on.
+  * Android: the accessibility service no longer requests access to the contents of windows.
+
+**Client**
+
+  * Android: the connection is no longer limited to 6 hours a day in the background.
+  * Android: the application now asks for permission to show notifications.
+
 ### Version 3.9.1 (Dec 14, 2026)
 
 **Common**
