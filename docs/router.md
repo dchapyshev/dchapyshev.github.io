@@ -5,34 +5,37 @@ title: Aspia Router
 
 ## Table of contents
 1. [Purpose](#purpose)
-2. [Installing](#installing)
-3. [Creating a configuration](#create-config)
+2. [Installation](#installing)
+3. [Create a configuration](#create-config)
 4. [Service](#service)
 5. [Configuration file](#config-file)
 6. [Ports](#ports)
-7. [Data base](#db-file)
+7. [Database](#db-file)
 8. [Public keys](#public-key)
 9. [Updates](#updates)
 10. [Logs](#logs)
 11. [Command line](#command-line)
-12. [Notes](#notes)
+12. [Additional information](#notes)
 
 ## 1. Purpose <a name="purpose"></a>
-The Router is the central server of an installation. It gives IDs to the Hosts, stores the list of
-the computers and the accounts of the users, and allows the peers (Hosts and Clients) to find each
-other and to agree on how they will bypass NAT. It also distributes [updates](#updates). The Router is
-managed from the [Client](/docs/client#router-manage).
+The Router is the central server. The Router does these tasks:
+  - It gives IDs to the Hosts.
+  - It keeps the list of the computers and the accounts of the users.
+  - It helps the peers to find each other and to agree on a method to bypass NAT. The peers are the Hosts and the Clients.
+  - It distributes [updates](#updates).
 
-The Router server must have a public IP address. Router and Relay can only work together. Don't
-forget to install Relay.
+To manage the Router, use the [Client](/docs/client#router-manage).
+
+The Router operates only together with a minimum of one [Relay](/docs/relay). The Router server must
+have a public IP address.
 
 <br/>
 
-## 2. Installing <a name="installing"></a>
+## 2. Installation <a name="installing"></a>
 
 ```bash
 Windows x86_64
-  Run aspia-router-<version>-x86_64.msi and follow the instructions on the screen.
+  Run aspia-router-<version>-x86_64.msi. Obey the instructions on the screen.
 
 Ubuntu
   sudo apt install ./aspia-router-<version>-x86_64.deb
@@ -42,17 +45,23 @@ RHEL and compatible
 ```
 
 <br/>
-The package installs the files of the Router. To make the Router ready for work, create the
-configuration and register the service as described below.
+The package installs the files of the Router. To prepare the Router for operation, do these steps:
+  1. [Create a configuration](#create-config).
+  2. [Register the service](#service).
 
 <br/>
 
-## 3. Creating a configuration <a name="create-config"></a>
-**WARNING!** There must be no existing configuration file, database or public key files in the
-destination directories. The Router never overwrites the current configuration and creating a new
-configuration is possible only if the previous one does not exist.
+## 3. Create a configuration <a name="create-config"></a>
+Administrator rights are necessary to create a configuration.
 
-**WARNING!** Administrator rights are required to create a configuration.
+Make sure that the destination directories do not contain these files:
+  - the [configuration file](#config-file)
+  - the [database](#db-file)
+  - the [public key files](#public-key).
+
+If one of these files exists, the Router does not change it and does not create a new configuration.
+
+To create a configuration, run these commands:
 
 ```bash
 Windows x64
@@ -64,9 +73,14 @@ Linux
 ```
 
 <br/>
-The command creates the configuration file, the database, the keys for Hosts and Relays and the
-user `admin` with the Administrator, Manager and Operator access levels. The password of the user is
-generated randomly and is displayed once at the end of the command output:
+The command creates these items:
+  - the configuration file
+  - the database
+  - the keys for Hosts and Relays
+  - the `admin` user with the Administrator, Manager and Operator access levels.
+
+The command creates a random password for the `admin` user. The command shows the password only one time,
+at the end of the output:
 
 ```text
 ==================== LOGIN CREDENTIALS ====================
@@ -77,17 +91,20 @@ Save the password. It is not shown again.
 ```
 
 <br/>
-**WARNING!** Save the password. It is not stored in clear form and cannot be displayed again.
+**CAUTION!** Save the password. The Router does not keep the password in clear form and cannot show it
+again.
 
-Use this user for the first connection to the Router from the [Client](/docs/client#router-connect).
-At the first connection the two-factor authentication of the user is set up. To manage users, use
-the Router management in the [Client](/docs/client#router-manage).
+Use the `admin` user for the first connection to the Router from the
+[Client](/docs/client#router-connect). During the first connection, the user configures two-factor
+authentication. To manage the users, use the [Client](/docs/client#router-manage).
 
 <br/>
 
 ## 4. Service <a name="service"></a>
-The service is registered after the configuration has been created. Administrator rights are
-required to execute the commands below.
+Create the configuration before you register the service. Administrator rights are necessary for all
+the commands in this section.
+
+To register the service, run this command:
 
 ```bash
 Windows
@@ -98,11 +115,10 @@ Linux
 ```
 
 <br/>
-The service is registered and enabled at the system startup. On an upgrade the package refreshes the
-already registered service itself.
+After this command, the service starts automatically at each system startup. When you update the Router,
+the package also updates the registration of the service.
 
-<br/>
-To start and stop the service, use the following commands:
+To start and stop the service, use these commands:
 
 ```bash
 Windows
@@ -115,17 +131,18 @@ Linux
 ```
 
 <br/>
-The service runs under a low-privilege account that is created during the installation. It has
-access only to the directories of the Router.
+The service uses a low-privilege account. This account has access only to the directories of the
+Router.
 
 <br/>
 
 ## 5. Configuration file <a name="config-file"></a>
-The configuration file contains parameters that do not change while the application is running.
+The configuration file contains the parameters that do not change during operation.
 
-**Important!** Perform regular configuration file backups to avoid the risk of data loss.
+**CAUTION!** Make a backup of the configuration file at regular intervals. Without a backup, you can
+lose the configuration.
 
-The Router configuration file is located in the following paths:
+The configuration file has this path:
 
 ```text
 Windows
@@ -136,116 +153,118 @@ Linux
 ```
 
 <br/>
-The path can be changed by the environment variable ASPIA_ROUTER_CONFIG_FILE.
+To change the path, set the ASPIA_ROUTER_CONFIG_FILE environment variable.
 
-The file has the ini format: the parameters are grouped into sections. The description of the
-sections and their parameters is given below.
+The file has the INI format. The parameters are in sections. These tables show the parameters of each
+section.
 
 **Section [router]**
 
-| Parameter           | Values                                | Description                                                                                                                                                                                                                                                       |
-|---------------------|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `seed_key`          | 128 hexadecimal characters (64 bytes) | It is automatically generated when the configuration is created. Do not change this setting unless you really need to.                                                                                                                                            |
-| `access_log_days`   | Number from 1 to 365, default 45      | The number of days the records of the access log are kept. Older records are deleted automatically. A value outside the range is replaced by the nearest bound.                                                                                                   |
-| `device_token_days` | Number from 1 to 30, default 14       | The number of days a device is remembered after two-factor authentication. The period is counted from the last sign-in from the device. When it expires, two-factor authentication is required again. A value outside the range is replaced by the nearest bound. |
+| Parameter           | Values                                        | Description                                                                                                                                                                                                                                                                                 |
+|---------------------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `seed_key`          | 128 hexadecimal characters (64 bytes)         | The `--create-config` command creates this value. Do not change this value unless it is necessary.                                                                                                                                                                                          |
+| `access_log_days`   | Number from 1 to 365. The default value is 45 | The number of days for which the Router keeps the records of the access log. The Router automatically deletes older records. If the value is out of range, the Router uses the nearest permitted value.                                                                                     |
+| `device_token_days` | Number from 1 to 30. The default value is 14  | The number of days for which the Router remembers a device after two-factor authentication. The count starts at the last sign-in from the device. After this time, two-factor authentication is necessary again. If the value is out of range, the Router uses the nearest permitted value. |
 
 <br/>
 
 **Section [host]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                                                      |
-|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Hosts accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                                                                 |
-| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Hosts. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Hosts is not started. Do not change this setting unless you really need to.                                       |
-| `port`             | Number from 1 to 65535, default 8061            | The TCP port for Hosts.                                                                                                                                                                                                                                                                                                                          |
-| `private_key`      | Hexadecimal string, optional                    | The private key of the Router before version 3.7.0. It is used only for connections with Hosts configured with the key from `host.pub` (see [Public keys](#public-key)). A configuration created in version 3.7.0 or later does not contain it. If the value is not valid, the listener of the Hosts is not started. Do not change this setting. |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Hosts who are allowed to connect to the Router.                                                                                                                                                                                                                                                                                      |
+| Parameter          | Values                                                                        | Description                                                                                                                                                                                                                                                                                                                                                                   |
+|--------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address. The default value is empty                              | The address of the network interface on which the Router accepts connections from Hosts. To use all the interfaces, set an empty value. If the address is not valid, the Router does not accept connections from Hosts.                                                                                                                                                       |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes)                                         | The private key for connections with Hosts. The `--create-config` command creates this value. If there is no value, the Router creates it at startup. This occurs after an update from a version before 3.7.0. If the value is not valid, the Router does not accept connections from Hosts. Do not change this value unless it is necessary.                                 |
+| `port`             | Number from 1 to 65535. The default value is 8061                             | The TCP port for Hosts.                                                                                                                                                                                                                                                                                                                                                       |
+| `private_key`      | Hexadecimal string. This parameter is optional                                | The private key of the Router from versions before 3.7.0. The Router uses this key only for connections with Hosts that have the key from `host.pub`. Refer to [Public keys](#public-key). A new configuration from version 3.7.0 or later does not contain this key. If the value is not valid, the Router does not accept connections from Hosts. Do not change this value. |
+| `white_list`       | IP addresses and subnets with commas between them. The default value is empty | The addresses of the Hosts that can connect to the Router.                                                                                                                                                                                                                                                                                                                    |
 
 <br/>
 
 **Section [client]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                                                                                                      |
-|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Clients accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                                                                                                               |
-| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Clients. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Clients is not started. If it changes, the Clients warn the users that the key of the Router has changed. Do not change this setting unless you really need to. |
-| `port`             | Number from 1 to 65535, default 8062            | The TCP port for Clients.                                                                                                                                                                                                                                                                                                                                                                        |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Clients who are allowed to connect to the Router.                                                                                                                                                                                                                                                                                                                                    |
+| Parameter          | Values                                                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|--------------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address. The default value is empty                              | The address of the network interface on which the Router accepts connections from Clients. To use all the interfaces, set an empty value. If the address is not valid, the Router does not accept connections from Clients.                                                                                                                                                                                                                 |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes)                                         | The private key for connections with Clients. The `--create-config` command creates this value. If there is no value, the Router creates it at startup. This occurs after an update from a version before 3.7.0. If the value is not valid, the Router does not accept connections from Clients. If the value changes, the Clients tell the users that the key of the Router is different. Do not change this value unless it is necessary. |
+| `port`             | Number from 1 to 65535. The default value is 8062                             | The TCP port for Clients.                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `white_list`       | IP addresses and subnets with commas between them. The default value is empty | The addresses of the Clients that can connect to the Router.                                                                                                                                                                                                                                                                                                                                                                                |
 
 <br/>
 
 **Section [relay]**
 
-| Parameter          | Values                                          | Description                                                                                                                                                                                                                                                                                                  |
-|--------------------|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default          | Interface address on which the listener of the Relays accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                                                                                                            |
-| `mlkem_seed`       | 128 hexadecimal characters (64 bytes), required | The private key used for connections with Relays. It is automatically generated when the configuration is created or when the Router is updated from a version before 3.7.0. If it is missing or not valid, the listener of the Relays is not started. Do not change this setting unless you really need to. |
-| `port`             | Number from 1 to 65535, default 8063            | The TCP port for Relays.                                                                                                                                                                                                                                                                                     |
-| `white_list`       | Addresses separated by commas, empty by default | The list of Relays who are allowed to connect to the Router.                                                                                                                                                                                                                                                 |
+| Parameter          | Values                                                                        | Description                                                                                                                                                                                                                                                                                                                                     |
+|--------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address. The default value is empty                              | The address of the network interface on which the Router accepts connections from Relays. To use all the interfaces, set an empty value. If the address is not valid, the Router does not accept connections from Relays.                                                                                                                       |
+| `mlkem_seed`       | 128 hexadecimal characters (64 bytes)                                         | The private key for connections with Relays. The `--create-config` command creates this value. If there is no value, the Router creates it at startup. This occurs after an update from a version before 3.7.0. If the value is not valid, the Router does not accept connections from Relays. Do not change this value unless it is necessary. |
+| `port`             | Number from 1 to 65535. The default value is 8063                             | The TCP port for Relays.                                                                                                                                                                                                                                                                                                                        |
+| `white_list`       | IP addresses and subnets with commas between them. The default value is empty | The addresses of the Relays that can connect to the Router.                                                                                                                                                                                                                                                                                     |
 
-The `private_key` parameter of this section is not used since version 3.7.0.
+From version 3.7.0, the Router does not use the `private_key` parameter of this section.
 
 <br/>
 
 **Section [stun]**
 
-| Parameter          | Values                                      | Description                                                                                                                                                                                                     |
-|--------------------|---------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default      | Interface address on which the built-in STUN server accepts requests. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started.                    |
-| `enabled`          | `1` or `0` (`true` or `false`), default `1` | Enables the built-in STUN server. It is used by Clients and Hosts to determine their external addresses when a direct connection is established.                                                                |
-| `port`             | Number from 1 to 65535, default 8065        | The UDP port of the built-in STUN server.                                                                                                                                                                       |
+| Parameter          | Values                                                   | Description                                                                                                                                                                                          |
+|--------------------|----------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address. The default value is empty         | The address of the network interface on which the built-in STUN server accepts requests. To use all the interfaces, set an empty value. If the address is not valid, the STUN server does not start. |
+| `enabled`          | `1` or `0` (`true` or `false`). The default value is `1` | If the value is `1`, the Router starts the built-in STUN server. Clients and Hosts use this server to find their external addresses for a direct connection.                                         |
+| `port`             | Number from 1 to 65535. The default value is 8065        | The UDP port of the built-in STUN server.                                                                                                                                                            |
 
 <br/>
 
 **Section [smtp]**
 
-The section contains the parameters of the SMTP server through which the Router sends email
-notifications to its users. A notification is sent only to a user who has an email address.
+This section contains the parameters of the SMTP server. The Router uses this server to send email
+notifications to the users. The Router sends notifications only to the users that have an email address.
 
-| Parameter  | Values                                                  | Description                                                                                                                                                                         |
-|------------|---------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `server`   | Host name or IP address, empty by default               | The address of the SMTP server used to send emails. Specify an empty value to disable sending of emails.                                                                           |
-| `port`     | Number from 1 to 65535, default 587                     | The TCP port of the SMTP server.                                                                                                                                                    |
-| `security` | `none`, `starttls` or `tls`, default `starttls`         | `starttls` - the connection is switched to TLS with the STARTTLS command, `tls` - the connection uses TLS from the start, `none` - without encryption. An unknown value is replaced by `starttls`. |
-| `user`     | String, empty by default                                | The user name for authentication on the SMTP server. If the value is empty, authentication is not performed.                                                                       |
-| `password` | String, empty by default                                | The password for authentication on the SMTP server.                                                                                                                                 |
-| `from`     | Email address, required if `server` is specified        | The address of the sender of the emails. If the address is not valid, emails are not sent.                                                                                         |
+| Parameter  | Values                                                              | Description                                                                                                                                                                                                                                                                      |
+|------------|---------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `server`   | IP address or host name. The default value is empty                 | The address of the SMTP server. If the value is empty, the Router does not send emails.                                                                                                                                                                                          |
+| `port`     | Number from 1 to 65535. The default value is 587                    | The TCP port of the SMTP server.                                                                                                                                                                                                                                                 |
+| `security` | `none`, `starttls` or `tls`. The default value is `starttls`        | The encryption of the connection to the SMTP server. With `starttls`, the Router uses the STARTTLS command to start TLS. With `tls`, the connection uses TLS from the start. With `none`, the connection has no encryption. If the value is unknown, the Router uses `starttls`. |
+| `user`     | String. The default value is empty                                  | The user name for the SMTP server. If the value is empty, the Router does not use authentication.                                                                                                                                                                                |
+| `password` | String. The default value is empty                                  | The password for the SMTP server.                                                                                                                                                                                                                                                |
+| `from`     | Email address. This parameter is mandatory if `server` is not empty | The address of the sender of the emails. If the address is not valid, the Router does not send emails.                                                                                                                                                                           |
 
 <br/>
 
 **Section [update]**
 
-| Parameter | Values                                        | Description                                                                                                                                                                                                                                      |
-|-----------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `address` | URL, empty by default                         | The address of the server from which the Router downloads updates, for example an [update mirror](/docs/update-mirror). Specify an empty value to use the official server.                                                                       |
-| `channel` | `stable`, `beta` or `alpha`, default `stable` | The update channel of the Router itself, used by the `--check-update` and `--install-update` commands. The channels of the updates distributed by the Router are set in the `[update_mirror]` section. An unknown value is replaced by `stable`. |
+| Parameter | Values                                                     | Description                                                                                                                                                                                                                                                                |
+|-----------|------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | URL. The default value is empty                            | The address of the server from which the Router downloads updates, for example, an [update mirror](/docs/update-mirror). To use the official server, set an empty value.                                                                                                   |
+| `channel` | `stable`, `beta` or `alpha`. The default value is `stable` | The update channel for the `--check-update` and `--install-update` commands. This channel is only for the Router itself. For the updates that the Router distributes, set the channel in the `[update_mirror]` section. If the value is unknown, the Router uses `stable`. |
 
 <br/>
 
 **Section [update_mirror]**
 
-The section contains the parameters of [updates](#updates).
+This section contains the parameters of [updates](#updates).
 
-| Parameter                | Values                                        | Description                                                                                                                                                                                        |
-|--------------------------|-----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface`       | IPv4 or IPv6 address, empty by default        | Interface address on which the listener of the updates accepts connections. Specify an empty value to listen on all interfaces. If the value is not a valid address, this listener is not started. |
-| `port`                   | Number from 1 to 65535, default 8064          | The TCP port for updates.                                                                                                                                                                          |
-| `least_stable_channel`   | `stable`, `beta` or `alpha`, default `stable` | The least stable update channel used by the Router. The more stable channels are used as well. An unknown value is replaced by `stable`.                                                           |
-| `check_interval_hours`   | Number from 1 to 24, default 24               | The interval in hours between the checks for updates. A value outside the range is replaced by the nearest bound.                                                                                  |
-| `max_concurrent_updates` | Number from 1 to 10, default 3                | The maximum number of updates performed at the same time. A value outside the range is replaced by the nearest bound.                                                                              |
-| `offline`                | `1` or `0` (`true` or `false`), default `0`   | If enabled, the Router does not download updates and takes them from a directory on the server (see [Updates](#updates)).                                                                          |
+| Parameter                | Values                                                     | Description                                                                                                                                                                                                               |
+|--------------------------|------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface`       | IPv4 or IPv6 address. The default value is empty           | The address of the network interface on which the Router accepts connections for updates. To use all the interfaces, set an empty value. If the address is not valid, the Router does not accept connections for updates. |
+| `port`                   | Number from 1 to 65535. The default value is 8064          | The TCP port for updates.                                                                                                                                                                                                 |
+| `least_stable_channel`   | `stable`, `beta` or `alpha`. The default value is `stable` | The least stable update channel that the Router uses. The Router also uses all the more stable channels. If the value is unknown, the Router uses `stable`.                                                               |
+| `check_interval_hours`   | Number from 1 to 24. The default value is 24               | The number of hours between the checks for updates. If the value is out of range, the Router uses the nearest permitted value.                                                                                            |
+| `max_concurrent_updates` | Number from 1 to 10. The default value is 3                | The maximum number of updates at the same time. If the value is out of range, the Router uses the nearest permitted value.                                                                                                |
+| `offline`                | `1` or `0` (`true` or `false`). The default value is `0`   | If the value is `1`, the Router does not download updates. The Router gets the updates from a directory on the server. Refer to [Updates](#updates).                                                                      |
 
 <br/>
 
-**White lists.** A white list can contain IP addresses and subnets separated by commas, for example
-`192.168.1.10,10.0.0.0/8`. If the list is empty, then connections from all peers of this type are
-allowed. If the list contains items, then only the peers specified in it can connect. Entries that
-are neither a valid address nor a valid subnet are ignored.
+**Parameter `white_list`**
+
+This parameter can contain IP addresses and subnets with commas between them, for example,
+`192.168.1.10,10.0.0.0/8`. If the value is empty, the Router accepts connections from all addresses. If
+the value is not empty, the Router accepts connections only from the addresses in the list. The Router
+ignores the entries that are not a valid address or a valid subnet.
 
 <br/>
 
 ## 6. Ports <a name="ports"></a>
-The Router listens on several ports. Each type of a peer has its own listener:
+The Router uses a different port for each type of connection. These are the default ports:
 
 | Port | Protocol | Purpose              |
 |------|----------|----------------------|
@@ -257,16 +276,17 @@ The Router listens on several ports. Each type of a peer has its own listener:
 
 <br/>
 
-The Router does not add rules to the firewall automatically.
+Add the rules for these ports to your firewall. The Router does not add these rules automatically.
 
 <br/>
 
-## 7. Data base <a name="db-file"></a>
-The database file contains information about users, workspaces and issued IDs for Hosts. Currently the **sqlite** database is used.
+## 7. Database <a name="db-file"></a>
+The database contains the data about the users, the workspaces and the IDs of the Hosts. The Router uses
+an SQLite database.
 
-**Important!** Perform regular database file backups to avoid the risk of data loss.
+**CAUTION!** Make a backup of the database at regular intervals. Without a backup, you can lose the data.
 
-The database file is located in the following paths:
+The database file has this path:
 
 ```text
 Windows
@@ -279,23 +299,24 @@ Linux
 <br/>
 **Auxiliary databases**
 
-Besides the main database the Router keeps auxiliary databases in the same directory:
+The Router also keeps auxiliary databases in the same directory:
 
-| File                   | Contents                                                                                                                  |
-|------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| `access_log.db3`       | The access log. The retention period of the records is set by the `access_log_days` parameter of the [configuration file](#config-file). |
-| `email_queue.db3`      | Email notifications waiting to be sent.                                                                                   |
-| `sync/<user GUID>.db3` | Synchronization data of the Clients, one file per user.                                                                   |
-| `updates.db3`          | The versions approved for distribution.                                                                                   |
+| File                   | Contents                                                                                                                                                  |
+|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `access_log.db3`       | The access log. The `access_log_days` parameter of the [configuration file](#config-file) sets the number of days for which the Router keeps the records. |
+| `email_queue.db3`      | The queue of the email notifications.                                                                                                                     |
+| `sync/<user GUID>.db3` | The synchronization data of the Clients. There is one file for each user.                                                                                 |
+| `updates.db3`          | The list of the approved versions.                                                                                                                        |
 
 <br/>
 
 ## 8. Public keys <a name="public-key"></a>
-The Router uses two pairs of keys: one for Hosts and one for Relays. Their public keys are needed to
-configure Hosts and Relays: enter the contents of `host_mlkem.pub` in the settings of a
-[Host](/docs/host), and copy `relay_mlkem.pub` to each [Relay](/docs/relay).
+The Router has one pair of keys for Hosts and one pair of keys for Relays. The public keys are necessary
+to configure the Hosts and the Relays:
+  - Enter the contents of `host_mlkem.pub` in the settings of each [Host](/docs/host).
+  - Copy `relay_mlkem.pub` to each [Relay](/docs/relay#router-public-key).
 
-The public key files are located next to the [configuration file](#config-file):
+The public key files are in the directory of the [configuration file](#config-file):
 
 ```text
 Windows
@@ -308,36 +329,45 @@ Linux
 ```
 
 <br/>
-**Updating from a version before 3.7.0**
+**Update from a version before 3.7.0**
 
-At the first start after the update the Router creates the new pairs of keys and writes
-`host_mlkem.pub` and `relay_mlkem.pub`. If the keys cannot be created or saved, the Router does not
-start. The previous key of the Hosts is kept, and `host.pub` remains as it is:
-  - Hosts of versions before 3.7.0 keep connecting with the key from `host.pub`.
-  - A Host of version 3.7.0 or later that is configured with the key from `host.pub` receives the new key from the Router at the first connection and uses only the new key afterwards. Nothing needs to be done on the Host.
-  - Relays work only with the new key. Copy `relay_mlkem.pub` to each Relay and restart it. `relay.pub` is no longer used.
+At the first start after the update, the Router creates new pairs of keys. The Router writes the public
+keys to `host_mlkem.pub` and `relay_mlkem.pub`. If the Router cannot create or save the keys, it does not
+start. The Router keeps the previous key for Hosts and does not change `host.pub`.
+
+The update has these effects:
+  - Hosts of versions before 3.7.0 continue to use the key from `host.pub`.
+  - A Host of version 3.7.0 or later can have the key from `host.pub`. At the first connection, this Host gets the new key from the Router. Then the Host uses only the new key. No work is necessary on the Host.
+  - Relays use only the new key. Copy `relay_mlkem.pub` to each Relay and restart the Relay service. The Router and the Relays do not use `relay.pub`.
 
 <br/>
-**WARNING!** A Host that has received the new key does not return to the previous one. If the Router
-gets other keys (a new configuration, a configuration restored from a backup made before the update
-or a return to a version before 3.7.0), such Hosts can no longer connect, and the public key has to
-be entered on each of them again.
+**CAUTION!** If the keys of the Router change, the Hosts that have the new key cannot connect to the
+Router. These Hosts do not use the previous key again. You must enter the current public key on each of
+these Hosts. The keys of the Router change in these conditions:
+  - You create a new configuration.
+  - You restore the configuration from a backup that you made before the update.
+  - You install a version before 3.7.0 again.
 
-A configuration created in version 3.7.0 or later has no key that Hosts of versions before 3.7.0
-can use, so such Hosts cannot connect to this Router.
+Hosts of versions before 3.7.0 cannot connect to a Router with a new configuration from version 3.7.0 or
+later. This configuration does not contain a key that these Hosts can use.
 
 <br/>
 
 ## 9. Updates <a name="updates"></a>
-The Router downloads updates and distributes the versions approved by an administrator. The
-parameters are set in the `[update_mirror]` section of the [configuration file](#config-file), the
-server from which the updates are downloaded is set in the `[update]` section.
+The Router downloads updates and distributes the versions that an administrator approved. To configure
+updates, use these sections of the [configuration file](#config-file):
+  - The `[update_mirror]` section contains the parameters of the updates.
+  - The `[update]` section contains the address of the server from which the Router downloads the updates.
 
 <br/>
 **Router without access to the Internet**
 
-Set the `offline` parameter to `1` and restart the Router. It will take the updates from an
-[update mirror](/docs/update-mirror) in the following directory:
+If the Router has no access to the Internet, do these steps:
+  1. Put an [update mirror](/docs/update-mirror) in the update directory of the Router.
+  2. In the `[update_mirror]` section, set the `offline` parameter to `1`.
+  3. Restart the Router service.
+
+The update directory has this path:
 
 ```text
 Windows
@@ -348,22 +378,28 @@ Linux
 ```
 
 <br/>
-The mirror must contain:
-  - the files of the channel specified in `least_stable_channel` and of all the more stable channels;
-  - all the versions specified in `latest` and `target` of these files, except the versions newer than the Router;
-  - all the installation packages of the Host of each version.
+The mirror must contain these files:
+  - the files of the channel in `least_stable_channel` and of all the more stable channels
+  - the files of all the versions in the `latest` and `target` values of these channels
+  - all the installation packages of the Host for each version.
+
+The versions that are newer than the Router are not necessary.
 
 <br/>
 
 ## 10. Logs <a name="logs"></a>
-The Router writes the log to files. Logging to stdout is disabled by default. The logging parameters
-are changed by the following environment variables:
-  - ASPIA_LOG_LEVEL sets the log level with a value from 0 to 4 (0 - trace, 1 - info, 2 - warning, 3 - error, 4 - fatal). Default 1. Decreasing the value increases the number of messages in the log.
-  - ASPIA_LOG_TO_FILE with a value of 0 disables logging to files.
-  - ASPIA_LOG_TO_STDOUT with a value other than 0 enables logging to stdout.
-  - ASPIA_MAX_LOG_FILE_AGE sets the age in days after which the log files are deleted automatically. The variable can take a value from 0 to 366. Default 14. If the variable is set to 0, then the log files are not deleted automatically.
+By default, the Router writes the log to files and does not write the log to stdout. To change the
+parameters of the log, set these environment variables:
 
-The log files are located in the following paths:
+| Variable               | Values                                                                           | Description                                                                                                                                  |
+|------------------------|----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| ASPIA_LOG_LEVEL        | 0 (trace), 1 (info), 2 (warning), 3 (error) or 4 (fatal). The default value is 1 | The log level. A smaller value gives more messages in the log.                                                                               |
+| ASPIA_LOG_TO_FILE      | Number. The default value is 1                                                   | If the value is 0, the Router does not write the log to files. With all other values, the Router writes the log to files.                    |
+| ASPIA_LOG_TO_STDOUT    | Number. The default value is 0                                                   | If the value is 0, the Router does not write the log to stdout. With all other values, the Router writes the log to stdout.                  |
+| ASPIA_MAX_LOG_FILE_AGE | Number of days from 0 to 366. The default value is 14                            | The maximum age of the log files. The Router automatically deletes older files. If the value is 0, the Router does not delete the log files. |
+
+<br/>
+The log files have these paths:
 
 ```text
 Windows
@@ -374,7 +410,7 @@ Linux
 ```
 
 <br/>
-If logging to stdout is enabled on Linux, the log can be viewed with the command:
+If the Router writes the log to stdout on Linux, use this command to read the log:
 
 ```bash
 sudo journalctl -u aspia-router
@@ -383,31 +419,29 @@ sudo journalctl -u aspia-router
 <br/>
 
 ## 11. Command line <a name="command-line"></a>
-The Router supports the following command line arguments:
+The Router has these command-line arguments:
 
-| Argument                     | Description                                                                                                                                                                                   |
-|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--install`                  | Installs the Router service and enables its start at the system startup. If the configuration does not exist yet, the service is not installed. Administrator rights are required to execute. |
-| `--remove`                   | Removes the Router service. A running service is stopped before the removal. Administrator rights are required to execute.                                                                    |
-| `--start`                    | Starts the Router service. Administrator rights are required to execute.                                                                                                                      |
-| `--stop`                     | Stops the Router service. Administrator rights are required to execute.                                                                                                                       |
-| `--keygen`                   | Generates a pair of keys and displays its seed (the value of `mlkem_seed`) and public key in the terminal. Running the command does not affect the current configuration.                     |
-| `--create-config`            | Creates an initial configuration, the data base and the keys. Administrator rights are required to execute.                                                                                   |
-| `--reset-otp <user>`         | Resets the two-factor authentication of the specified user. At the next connection the user passes the enrollment again. Administrator rights are required to execute.                        |
-| `--check-update`             | Checks for an update and displays the available version.                                                                                                                                      |
-| `--install-update`           | Downloads and installs the available update. Administrator rights are required to execute.                                                                                                    |
-| `--update-channel <channel>` | The channel for `--check-update` and `--install-update` instead of the `channel` parameter of the `[update]` section: `stable`, `beta` or `alpha`.                                            |
-| `--version`                  | Displays the version of the application.                                                                                                                                                      |
-| `--help`                     | Displays help about command line arguments.                                                                                                                                                   |
+| Argument                     | Description                                                                                                                                                                                                            |
+|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--install`                  | Register the Router service. After this command, the service starts automatically at each system startup. If there is no configuration, the command does not register the service. Administrator rights are necessary. |
+| `--remove`                   | Remove the Router service. If the service is in operation, the command stops it first. Administrator rights are necessary.                                                                                             |
+| `--start`                    | Start the Router service. Administrator rights are necessary.                                                                                                                                                          |
+| `--stop`                     | Stop the Router service. Administrator rights are necessary.                                                                                                                                                           |
+| `--keygen`                   | Create a pair of keys and show the seed (the value of `mlkem_seed`) and the public key. The command does not change the configuration.                                                                                 |
+| `--create-config`            | Create a configuration, the database and the keys. Administrator rights are necessary.                                                                                                                                 |
+| `--reset-otp <user>`         | Reset the two-factor authentication of the user. At the next connection, the user configures two-factor authentication again. Administrator rights are necessary.                                                      |
+| `--check-update`             | Do a check for an update and show the available version.                                                                                                                                                               |
+| `--install-update`           | Download and install the available update. Administrator rights are necessary.                                                                                                                                         |
+| `--update-channel <channel>` | Set the channel for `--check-update` and `--install-update`: `stable`, `beta` or `alpha`. The command uses this channel as an alternative to the `channel` parameter of the `[update]` section.                        |
+| `--version`                  | Show the version of the Router.                                                                                                                                                                                        |
+| `--help`                     | Show the help for the command-line arguments.                                                                                                                                                                          |
 
 <br/>
 
-## 12. Notes <a name="notes"></a>
-  - Hosts and Relays connect to the Router using a public key. Hosts use the key from `host_mlkem.pub`, Relays use the key from `relay_mlkem.pub`.
-  - Clients connect using a username, a password and a code of two-factor authentication.
-  - It is recommended that you set up regular backups of your configuration files and database.
-  - Don't forget to add rules in your firewall to access the Router. The Router does not add rules automatically.
-  - It is recommended to limit the list of Relays that can be connected to the Router. Whitelist the required Relays.
-  - When uninstalling, the Router does not delete its configuration files and database.
-  - When updating the Router, do not forget to back up the configuration files and database.
-  - After changing the configuration files, you must restart the Router service. The Router reads the configuration at startup!
+## 12. Additional information <a name="notes"></a>
+  - Hosts and Relays use a public key to connect to the Router. Hosts use the key from `host_mlkem.pub`. Relays use the key from `relay_mlkem.pub`.
+  - Clients use a user name, a password and a two-factor authentication code to connect to the Router.
+  - Make a [backup](/docs/backup-router-and-relay) of the configuration files and the database at regular intervals and before each update.
+  - Let only your Relays connect to the Router. To do this, set the `white_list` parameter of the `[relay]` section.
+  - After you change the configuration file, restart the Router service. The Router reads the configuration only at startup.
+  - When you uninstall the Router, its configuration files and database stay on the computer.
