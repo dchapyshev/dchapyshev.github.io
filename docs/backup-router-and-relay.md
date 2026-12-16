@@ -195,7 +195,7 @@ if __name__ == "__main__":
 The backup process is described using the example of a Router and Relay installed in Linux. The backup
 is performed remotely from Windows.
 
-To connect to the server over SSH you need to download [Putty](https://www.putty.org).
+To connect to the server over SSH you need to download [Putty](https://putty.software/).
 
 ### 1. Connect to your server via SSH using Putty.
 

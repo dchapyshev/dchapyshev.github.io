@@ -53,10 +53,6 @@ configuration file, the Relay does not change it and does not create a new confi
 To create a configuration, run these commands:
 
 ```bash
-Windows x86
-  cd /d "C:\Program Files (x86)\Aspia\Relay"
-  aspia_relay --create-config
-
 Windows x64
   cd /d "C:\Program Files\Aspia\Relay"
   aspia_relay --create-config

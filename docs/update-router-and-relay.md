@@ -46,7 +46,7 @@ To do a check for an update without the installation, use the `--check-update` a
 This example shows an update from a computer with Windows. If you use a different operating system, some
 steps can be different.
 
-[PuTTY](https://www.putty.org) is necessary to connect to the server through SSH. Download PuTTY before
+[PuTTY](https://putty.software/) is necessary to connect to the server through SSH. Download PuTTY before
 you start.
 
 1. Download the installation packages from the
