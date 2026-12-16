@@ -5,25 +5,30 @@ title: Aspia Relay
 
 ## Table of contents
 1. [Purpose](#purpose)
-2. [Installing](#installing)
-3. [Creating a configuration](#create-config)
+2. [Installation](#installing)
+3. [Create a configuration](#create-config)
 4. [Service](#service)
 5. [Configuration file](#config-file)
-6. [Router public key](#router-public-key)
+6. [Public key of the Router](#router-public-key)
 7. [Logs](#logs)
 8. [Command line](#command-line)
-9. [Notes](#notes)
+9. [Additional information](#notes)
 
 ## 1. Purpose <a name="purpose"></a>
-Passes traffic between peers (Hosts and Clients) through itself. The Relay server must have a public IP address.
-There can be a lot of Relay and they can be placed on separate machines from Router. The number of Relay servers can be from one or more.
-You must install at least one Relay server. Router and Relay can only work together.
+The Relay transmits data between peers. The peers are the Hosts and the Clients.
 
-## 2. Installing <a name="installing"></a>
+The Relay operates only together with the Router. You must install a minimum of one Relay, but you can
+install more. You can install the Relays and the Router on different computers.
+
+Each Relay server must have a public IP address.
+
+<br/>
+
+## 2. Installation <a name="installing"></a>
 
 ```bash
 Windows x86_64
-  Run aspia-relay-<version>-x86_64.msi and follow the instructions on the screen.
+  Run aspia-relay-<version>-x86_64.msi. Obey the instructions on the screen.
 
 Ubuntu
   sudo apt install ./aspia-relay-<version>-x86_64.deb
@@ -33,17 +38,19 @@ RHEL and compatible
 ```
 
 <br/>
-The package installs the files of the Relay. To make the Relay ready for work, create the
-configuration and register the service as described below.
+The package installs the files of the Relay. To prepare the Relay for operation, do these steps:
+  1. [Create a configuration](#create-config).
+  2. [Register the service](#service).
 
 <br/>
 
-## 3. Creating a configuration <a name="create-config"></a>
-**WARNING!** There must be no existing configuration file in the destination directory. The Relay
-never overwrites the current configuration and creating a new configuration is possible only if the
-previous one does not exist.
+## 3. Create a configuration <a name="create-config"></a>
+Administrator rights are necessary to create a configuration.
 
-**WARNING!** Administrator rights are required to create a configuration.
+Make sure that the destination directory does not contain a configuration file. If there is a
+configuration file, the Relay does not change it and does not create a new configuration.
+
+To create a configuration, run these commands:
 
 ```bash
 Windows x86
@@ -59,15 +66,18 @@ Linux
 ```
 
 <br/>
-The created configuration contains the default values only. Before starting the service you have to
-specify the address of the Router and the address of the Relay for peers, and copy the
-[public key of the Router](#router-public-key).
+The new configuration contains only the default values. Before you start the service, do these steps:
+  1. In the `[router]` section of the [configuration file](#config-file), set the address of the Router.
+  2. In the `[peer]` section, set the public address of the Relay.
+  3. Copy the [public key of the Router](#router-public-key).
 
 <br/>
 
 ## 4. Service <a name="service"></a>
-The service is registered after the configuration has been created. Administrator rights are
-required to execute the commands below.
+Create the configuration before you register the service. Administrator rights are necessary for all
+the commands in this section.
+
+To register the service, run this command:
 
 ```bash
 Windows
@@ -78,11 +88,10 @@ Linux
 ```
 
 <br/>
-The service is registered and enabled at the system startup. On an upgrade the package refreshes the
-already registered service itself.
+After this command, the service starts automatically at each system startup. When you update the Relay,
+the package also updates the registration of the service.
 
-<br/>
-To start and stop the service, use the following commands:
+To start and stop the service, use these commands:
 
 ```bash
 Windows
@@ -95,15 +104,16 @@ Linux
 ```
 
 <br/>
-The service runs under a low-privilege account that is created during the installation. It has
-access only to the directories of the Relay.
+The service uses a low-privilege account. This account has access only to the directories of the
+Relay.
 
 <br/>
 
 ## 5. Configuration file <a name="config-file"></a>
-**Important!** Perform regular configuration file backups to avoid the risk of data loss.
+**CAUTION!** Make a backup of the configuration file at regular intervals. Without a backup, you can
+lose the configuration.
 
-The Relay configuration file is located in the following paths:
+The configuration file has this path:
 
 ```text
 Windows
@@ -114,58 +124,62 @@ Linux
 ```
 
 <br/>
-The path can be changed by the environment variable ASPIA_RELAY_CONFIG_FILE.
+To change the path, set the ASPIA_RELAY_CONFIG_FILE environment variable.
 
-<br/>
-The file has the ini format: the parameters are grouped into sections. The description of the
-sections and their parameters is given below.
+The file has the INI format. The parameters are in sections. These tables show the parameters of each
+section.
 
 **Section [router]**
 
-| Parameter | Values                                        | Description                                                                                                                                                                                      |
-|-----------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `address` | Host name or IP address, 127.0.0.1 by default | The address at which the Relay connects to the Router. It can be equal to localhost (or 127.0.0.1) if the Router is installed on the same computer. The Relay does not work with an empty value. |
-| `port`    | Number from 1 to 65535, default 8063          | The port of the Router for Relays. If you did not change the port in the Router configuration file, then the parameter must be left with the default value.                                      |
+| Parameter | Values                                                  | Description                                                                                                                                                            |
+|-----------|---------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | IP address or host name. The default value is 127.0.0.1 | The address of the Router. If the Router is on the same computer, you can use 127.0.0.1 or localhost. If the value is empty, the Relay does not connect to the Router. |
+| `port`    | Number from 1 to 65535. The default value is 8063       | The port of the Router for Relays. If you did not change this port in the configuration file of the Router, keep the default value.                                    |
 
-The `public_key` parameter of this section is not used since version 3.7.0. The public key of the
-Router is read from a file, see [Router public key](#router-public-key).
+From version 3.7.0, the Relay does not use the `public_key` parameter of this section. The Relay reads
+the public key from a file. Refer to [Public key of the Router](#router-public-key).
 
 <br/>
 
 **Section [peer]**
 
-| Parameter          | Values                                    | Description                                                                                                                                                                                                                                        |
-|--------------------|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listen_interface` | IPv4 or IPv6 address, empty by default    | Interface address on which the server will listen for incoming connections. Specify an empty value if you want to listen for connections on all interfaces. If the value is not a valid address, the Relay does not accept connections from peers. |
-| `public_address`   | Host name or IP address, required         | The address that peers will receive to connect to the Relay. See the warning below.                                                                                                                                                                |
-| `port`             | Number from 1 to 65535, default 8070      | The port through which peers will connect to the Relay.                                                                                                                                                                                            |
-| `idle_timeout`     | Number of minutes from 1 to 60, default 5 | If during this time no data comes from the peers, the connection is terminated. A value outside of this range stops the Relay from serving peers.                                                                                                  |
-| `max_count`        | Number from 1 to 1000, default 100        | The maximum number of simultaneous connections established between peers. A greater value is reduced to 1000.                                                                                                                                      |
+| Parameter          | Values                                                 | Description                                                                                                                                                                                                |
+|--------------------|--------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `listen_interface` | IPv4 or IPv6 address. The default value is empty       | The address of the network interface on which the Relay accepts connections. To use all the interfaces, set an empty value. If the address is not valid, the Relay does not accept connections from peers. |
+| `public_address`   | IP address or host name. This parameter is mandatory   | The address that the peers use to connect to the Relay. Read the caution below this table.                                                                                                                 |
+| `port`             | Number from 1 to 65535. The default value is 8070      | The port that the peers use to connect to the Relay.                                                                                                                                                       |
+| `idle_timeout`     | Number of minutes from 1 to 60. The default value is 5 | The maximum time without data from the peers. After this time, the Relay closes the connection. If the value is out of range, the Relay does not accept connections from peers.                            |
+| `max_count`        | Number from 1 to 1000. The default value is 100        | The maximum number of connections between peers at the same time. If the value is more than 1000, the Relay uses 1000.                                                                                     |
 
 <br/>
 
-**WARNING!** The address specified in `public_address` must be accessible to all participants in the
-connection (Client and Host). You should keep in mind that both peers must be able to connect to this
-address. Consider this when setting up your network hardware if you are setting up port forwarding on
-your network router. If your network router is behind NAT, then you must provide access to this address
-for external and internal connections. See the documentation for your network equipment for more
-information on how to do this.
+**CAUTION!** Make sure that the Client and the Host can connect to the address in `public_address`. If
+one of them cannot connect to this address, the connection through the Relay is not possible.
+
+If you use port forwarding, make sure that this address is available for external and internal
+connections. For the instructions, refer to the documentation of your network equipment.
 
 <br/>
 
 **Section [update]**
 
-| Parameter | Values                                        | Description                                                                                                                                                               |
-|-----------|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `address` | URL, empty by default                         | The address of the server from which the Relay downloads updates, for example an [update mirror](/docs/update-mirror). Specify an empty value to use the official server. |
-| `channel` | `stable`, `beta` or `alpha`, default `stable` | The update channel used by the `--check-update` and `--install-update` commands. An unknown value is replaced by `stable`.                                                |
+| Parameter | Values                                                     | Description                                                                                                                                                             |
+|-----------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `address` | URL. The default value is empty                            | The address of the server from which the Relay downloads updates, for example, an [update mirror](/docs/update-mirror). To use the official server, set an empty value. |
+| `channel` | `stable`, `beta` or `alpha`. The default value is `stable` | The update channel for the `--check-update` and `--install-update` commands. If the value is unknown, the Relay uses `stable`.                                          |
 
 <br/>
 
-## 6. Router public key <a name="router-public-key"></a>
-The Relay connects to the Router with the public key from the file `relay_mlkem.pub`, which is
-created by the Router (see [Public keys](/docs/router#public-key)). Copy this file next to the
-configuration file of the Relay:
+## 6. Public key of the Router <a name="router-public-key"></a>
+The Relay uses the public key of the Router to connect to the Router. The Router creates this key in the
+`relay_mlkem.pub` file. Refer to [Public keys](/docs/router#public-key).
+
+If the Router is on the same computer, the file is already in the correct directory. If the Router is on
+a different computer, do these steps:
+  1. Copy the `relay_mlkem.pub` file to the directory of the Relay configuration file.
+  2. Restart the Relay service.
+
+The file must have this path:
 
 ```text
 Windows
@@ -176,22 +190,24 @@ Linux
 ```
 
 <br/>
-If the Relay is installed on the same computer as the Router, the file is already in place.
-
-The Relay reads the file at startup. If the file is missing or contains an invalid key, the Relay
-does not connect to the Router. After copying the file, restart the Relay service.
+The Relay reads the file only at startup. If there is no file or the key is not valid, the Relay does not
+connect to the Router.
 
 <br/>
 
 ## 7. Logs <a name="logs"></a>
-By default the Relay writes the log to files. To configure the Relay logging parameters, use the
-following recommendations:
-  - To set the log level, declare an environment variable ASPIA_LOG_LEVEL with a value from 0 to 4 (0 - trace, 1 - info, 2 - warning, 3 - error, 4 - fatal). Decreasing the value increases the number of messages in the log.
-  - To enable logging to a file (if it is not enabled by default for platform), declare environment variable ASPIA_LOG_TO_FILE with a value other than 0. If the environment variable is declared with a value of 0, then logging to file will be disabled.
-  - To enable logging to stdout (if it is not enabled by default for platform), declare environment variable ASPIA_LOG_TO_STDOUT with a value other than 0. If the environment variable is declared with a value of 0, then logging to stdout will be disabled.
-  - By default, log files older than 14 days are automatically deleted. If you want to change this value, then declare environment variable ASPIA_MAX_LOG_FILE_AGE with a numeric value in days. The variable can take a value from 0 to 366. If the variable is set to 0, then the log files will not be automatically deleted.
+By default, the Relay writes the log to files and does not write the log to stdout. To change the
+parameters of the log, set these environment variables:
 
-The log files are located in the following paths:
+| Variable               | Values                                                                           | Description                                                                                                                                |
+|------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| ASPIA_LOG_LEVEL        | 0 (trace), 1 (info), 2 (warning), 3 (error) or 4 (fatal). The default value is 1 | The log level. A smaller value gives more messages in the log.                                                                             |
+| ASPIA_LOG_TO_FILE      | Number. The default value is 1                                                   | If the value is 0, the Relay does not write the log to files. With all other values, the Relay writes the log to files.                    |
+| ASPIA_LOG_TO_STDOUT    | Number. The default value is 0                                                   | If the value is 0, the Relay does not write the log to stdout. With all other values, the Relay writes the log to stdout.                  |
+| ASPIA_MAX_LOG_FILE_AGE | Number of days from 0 to 366. The default value is 14                            | The maximum age of the log files. The Relay automatically deletes older files. If the value is 0, the Relay does not delete the log files. |
+
+<br/>
+The log files have these paths:
 
 ```text
 Windows
@@ -202,7 +218,7 @@ Linux
 ```
 
 <br/>
-If logging to stdout is enabled on Linux, the log can be viewed with the command:
+If the Relay writes the log to stdout on Linux, use this command to read the log:
 
 ```bash
 sudo journalctl -u aspia-relay
@@ -211,24 +227,24 @@ sudo journalctl -u aspia-relay
 <br/>
 
 ## 8. Command line <a name="command-line"></a>
-The Relay supports the following command line arguments:
+The Relay has these command-line arguments:
 
-| Argument                     | Description                                                                                                                                                                                  |
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `--install`                  | Installs the Relay service and enables its start at the system startup. If the configuration does not exist yet, the service is not installed. Administrator rights are required to execute. |
-| `--remove`                   | Removes the Relay service. A running service is stopped before the removal. Administrator rights are required to execute.                                                                    |
-| `--start`                    | Starts the Relay service. Administrator rights are required to execute.                                                                                                                      |
-| `--stop`                     | Stops the Relay service. Administrator rights are required to execute.                                                                                                                       |
-| `--create-config`            | Creates an initial configuration. Administrator rights are required to execute.                                                                                                              |
-| `--check-update`             | Checks for an update and displays the available version.                                                                                                                                     |
-| `--install-update`           | Downloads and installs the available update. Administrator rights are required to execute.                                                                                                   |
-| `--update-channel <channel>` | The channel for `--check-update` and `--install-update` instead of the `channel` parameter of the `[update]` section: `stable`, `beta` or `alpha`.                                           |
-| `--version`                  | Displays the version of the application.                                                                                                                                                     |
-| `--help`                     | Displays help about command line arguments.                                                                                                                                                  |
+| Argument                     | Description                                                                                                                                                                                                           |
+|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--install`                  | Register the Relay service. After this command, the service starts automatically at each system startup. If there is no configuration, the command does not register the service. Administrator rights are necessary. |
+| `--remove`                   | Remove the Relay service. If the service is in operation, the command stops it first. Administrator rights are necessary.                                                                                             |
+| `--start`                    | Start the Relay service. Administrator rights are necessary.                                                                                                                                                          |
+| `--stop`                     | Stop the Relay service. Administrator rights are necessary.                                                                                                                                                           |
+| `--create-config`            | Create a configuration with the default values. Administrator rights are necessary.                                                                                                                                   |
+| `--check-update`             | Do a check for an update and show the available version.                                                                                                                                                              |
+| `--install-update`           | Download and install the available update. Administrator rights are necessary.                                                                                                                                        |
+| `--update-channel <channel>` | Set the channel for `--check-update` and `--install-update`: `stable`, `beta` or `alpha`. The command uses this channel as an alternative to the `channel` parameter of the `[update]` section.                       |
+| `--version`                  | Show the version of the Relay.                                                                                                                                                                                        |
+| `--help`                     | Show the help for the command-line arguments.                                                                                                                                                                         |
 
 <br/>
 
-## 9. Notes <a name="notes"></a>
-  - Don't forget to add rules in your firewall to access the Relay. The Relay does not add rules automatically.
-  - When uninstalling, the Relay does not delete its configuration files.
-  - After changing the configuration files, you must restart the Relay service. The Relay reads the configuration at startup!
+## 9. Additional information <a name="notes"></a>
+  - Add the rules for the Relay to your firewall. The Relay does not add these rules automatically.
+  - After you change the configuration file, restart the Relay service. The Relay reads the configuration only at startup.
+  - When you uninstall the Relay, its configuration files stay on the computer.

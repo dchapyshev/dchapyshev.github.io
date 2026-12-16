@@ -1,59 +1,72 @@
 ---
 layout: page
-title: Updating Router and Relay
+title: Update the Router and the Relay
 ---
 
-This article discusses the process of updating the Router and Relay. It is important to keep your
-software updated because new versions fix problems, including security issues.
+This page tells you how to update the Router and the Relay. Always use the latest version. New versions
+correct problems, which include security problems.
 
-The Router and Relay configuration is not part of the installation packages and will not be
-overwritten or deleted when uninstalling or updating, but it is highly recommended to make
-[backup](/docs/backup-router-and-relay) copies of the configurations before updating.
+The installation packages do not contain the configuration of the Router and the Relay. An update or an
+uninstallation does not replace or delete the configuration files.
+
+**CAUTION!** Make a [backup](/docs/backup-router-and-relay) of the configuration before you update the
+software. Without a backup, you can lose the configuration.
 
 ## Automatic update
-The Router and Relay can download and install the update themselves. Run the commands with
-administrator rights (on Linux with `sudo`):
+The Router and the Relay can download and install an update. Administrator rights are necessary. On
+Linux, use `sudo`.
+
+To update the software, run these commands:
 
 ```bash
 aspia_router --install-update
 aspia_relay --install-update
 ```
 
-The update server and the channel are set in the `[update]` section of the configuration file of the
-[Router](/docs/router#config-file) and the [Relay](/docs/relay#config-file). By default, the update
-is taken from the stable channel of the official server. Another channel can be selected for one
-run with the `--update-channel beta` or `--update-channel alpha` argument. The `--check-update`
-argument only checks whether an update is available.
+By default, the Router and the Relay use the stable channel of the official server. To change the server
+or the channel, change the `[update]` section of the configuration file. Refer to the configuration file
+of the [Router](/docs/router#config-file) and of the [Relay](/docs/relay#config-file).
+
+To use a different channel for only one command, add the `--update-channel beta` or
+`--update-channel alpha` argument.
+
+To do a check for an update without the installation, use the `--check-update` argument.
 
 <br/>
 
 ## Manual update
 
 ### Windows
-Download msi installation packages from the [downloads](https://github.com/dchapyshev/aspia/releases)
-page and install them.
+1. Download the MSI installation packages from the
+   [downloads](https://github.com/dchapyshev/aspia/releases) page.
+
+2. Install the packages.
 
 ### Linux
-In this example, the update is carried out from a computer running Windows. If you are using a
-different operating system, some changes may apply. To connect to the server over SSH you need to
-download [Putty](https://www.putty.org).
+This example shows an update from a computer with Windows. If you use a different operating system, some
+steps can be different.
+
+[PuTTY](https://www.putty.org) is necessary to connect to the server through SSH. Download PuTTY before
+you start.
 
 1. Download the installation packages from the
-   [downloads](https://github.com/dchapyshev/aspia/releases) page to directory ```C:\temp``` (or to
-   any other directory, but further in the instructions this path will be used).
+   [downloads](https://github.com/dchapyshev/aspia/releases) page to the ```C:\temp``` directory. If you
+   use a different directory, change the path in the commands below.
 
-2. Go to the directory with Putty in the terminal and run the commands to upload the installation
-   packages to the server:
+2. Open a terminal in the directory that contains PuTTY.
+
+3. To copy the installation packages to the server, run these commands:
 
    ```bash
    ./pscp -pw <password> C:/temp/aspia-router-<version>-x86_64.deb <user_name>@<address>:/tmp/
    ./pscp -pw <password> C:/temp/aspia-relay-<version>-x86_64.deb <user_name>@<address>:/tmp/
    ```
 
-   On RHEL and compatible systems upload the rpm packages instead.
+   On RHEL and compatible systems, copy the RPM packages.
 
-3. Connect to your server via SSH using Putty and install the new versions of the packages. The
-   services are stopped before the update and started again after it automatically.
+4. Use PuTTY to connect to the server through SSH.
+
+5. To install the packages, run these commands:
 
    ```bash
    Ubuntu
@@ -64,3 +77,5 @@ download [Putty](https://www.putty.org).
      sudo dnf install /tmp/aspia-router-<version>-x86_64.rpm
      sudo dnf install /tmp/aspia-relay-<version>-x86_64.rpm
    ```
+
+   Each package stops its service before the update and starts the service again after the update.
