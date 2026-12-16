@@ -91,5 +91,6 @@ title: Documentation
     2. [Linux](/docs/building-linux)
     3. [MacOS](/docs/building-macos)
 8. [Instructions for translators](/docs/translators)
-9. [Third-party components](/docs/third-party)
-10. [Bug reporting](/docs/bug-reporting)
+9. [Terminology](/docs/terminology)
+10. [Third-party components](/docs/third-party)
+11. [Bug reporting](/docs/bug-reporting)

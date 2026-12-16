@@ -281,7 +281,7 @@ Add the rules for these ports to your firewall. The Router does not add these ru
 <br/>
 
 ## 7. Database <a name="db-file"></a>
-The database contains the data about the users, the workspaces and the IDs of the Hosts. The Router uses
+The database contains the data about the users, the Spaces and the IDs of the Hosts. The Router uses
 an SQLite database.
 
 **CAUTION!** Make a backup of the database at regular intervals. Without a backup, you can lose the data.
