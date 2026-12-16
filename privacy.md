@@ -3,7 +3,7 @@ layout: page
 title: Privacy Policy
 ---
 
-Last updated: December 15, 2026
+Last updated: December 16, 2026
 
 This privacy policy applies to the Android applications **Aspia Client** (`org.aspia.client`) and
 **Aspia Host** (`org.aspia.host`), developed by Dmitry Chapyshev. Aspia is free open source software. Its source
@@ -42,6 +42,8 @@ If you set up a connection to a Router, it receives:
   the last connection, the number of connections to the Router, the number of users and whether the settings
   are protected by a password;
 - from Aspia Client: the name of your user on the Router and the data needed to verify your password;
+- from Aspia Client: a random code that the Router issues to your device after two-factor authentication. It
+  lets the Router recognize the device and not ask for the one-time code at every sign-in;
 - from Aspia Client, only if you enable synchronization: the saved data you choose to synchronize. It is
   encrypted on your device before it is sent.
 
