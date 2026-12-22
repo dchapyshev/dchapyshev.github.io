@@ -21,7 +21,9 @@ Current Version: <b class="latest-version"></b>
 <div class="bs-wrap bs-wrap-row row">
   <div class="bs-wrap bs-wrap-col col-md-4 cl-xs-6">
     <div class="bs-wrap bs-wrap-thumbnail thumbnail">
-      <img alt="address book" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/address-book.png">
+      <a class="screenshot" href="/images/address-book-large.webp">
+        <img alt="address book" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/address-book.png">
+      </a>
       <div class="bs-wrap bs-wrap-caption caption">
         <h4>Address book</h4>
         <p>Add computers for quick connection, create computer groups. Encryption of address books with a master password is supported.</p>
@@ -31,7 +33,9 @@ Current Version: <b class="latest-version"></b>
 
   <div class="bs-wrap bs-wrap-col col-md-4 cl-xs-6">
     <div class="bs-wrap bs-wrap-thumbnail thumbnail">
-      <img alt="desktop" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/desktop.png">
+      <a class="screenshot" href="/images/desktop-large.webp">
+        <img alt="desktop" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/desktop.webp">
+      </a>
       <div class="bs-wrap bs-wrap-caption caption">
         <h4>Desktop management</h4>
         <p>Connect to computers from your address book for work or remote assistance. Simple and fast.</p>
@@ -41,7 +45,9 @@ Current Version: <b class="latest-version"></b>
 
   <div class="bs-wrap bs-wrap-col col-md-4 cl-xs-6">
     <div class="bs-wrap bs-wrap-thumbnail thumbnail">
-      <img alt="file transfer" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/file-transfer.png">
+      <a class="screenshot" href="/images/file-transfer-large.webp">
+        <img alt="file transfer" style="padding-bottom:15px;" width="400" loading="lazy" src="/images/file-transfer.png">
+      </a>
       <div class="bs-wrap bs-wrap-caption caption">
         <h4>File transfer</h4>
         <p>Manage files on the remote and local computer, transfer them to a remote computer or copy from it.</p>
@@ -67,7 +73,7 @@ Current Version: <b class="latest-version"></b>
       <li>Windows 7 or higher (x86_64, arm64, x86)</li>
       <li>Ubuntu 22.04 or higher (x86_64, arm64)</li>
       <li>RHEL 8.10 or compatible, or higher (x86_64, arm64)</li>
-      <li>macOS 13 or higher (arm64, x86_64)</li>
+      <li>macOS 14.4 or higher (arm64, x86_64)</li>
       <li>Android 13 or higher (arm64)</li>
     </ul>
   </td>

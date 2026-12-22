@@ -1,10 +1,28 @@
-// Flatly 5.3.2
-// Bootswatch
-
-// Inline code
-// In the font of the surrounding text; code blocks keep the monospace font.
-
 :not(pre) > code {
   font-family: inherit;
   font-size: inherit;
+}
+
+.screenshot {
+  cursor: zoom-in;
+}
+
+.screenshot-dialog {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  cursor: zoom-out;
+
+  &::backdrop {
+    background: rgba($black, .75);
+  }
+
+  img {
+    display: block;
+    max-width: 96vw;
+    max-height: 96vh;
+  }
 }
