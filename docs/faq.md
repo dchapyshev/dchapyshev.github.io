@@ -19,8 +19,18 @@ Aspia is not an application for hidden tracking of users. Antivirus companies al
 Aspia uses its own protocol, which is not interconnected with any other protocol.
 
 ### 5. Is data transmitted over the network encrypted?
-Yes. All data transmitted over the network is encrypted using encryption algorithms AES256-GCM or ChaCha20-Poly1305.
-If both sides of the connection support hardware AES encryption, then AES256-GCM is used. Otherwise, ChaCha20-Poly1305 is used.
+Yes. The data is always encrypted with the AES-256 GCM algorithm. The encryption keys are different for each connection.
+The key exchange uses X25519 together with the post-quantum algorithm ML-KEM-1024. This protects recorded traffic from decryption by a quantum computer in the future.
+
+The algorithms are defined in these open standards:
+  * AES-256 - [FIPS 197](https://csrc.nist.gov/pubs/fips/197/final)
+  * GCM - [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final)
+  * ML-KEM-1024 - [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)
+  * X25519 - [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748)
 
 ### 6. Is my connection protected from MITM attacks?
-Yes. Algorithm [SRP](https://en.wikipedia.org/wiki/Secure_Remote_Password_protocol) is used for authentication and authorization, which is resistant to man-in-the-middle attacks.
+Yes. When a Client connects to a Host or to a Router, the [SRP](https://en.wikipedia.org/wiki/Secure_Remote_Password_protocol) protocol checks the user name and the password.
+SRP uses a group of 8192 bits from [RFC 5054](https://www.rfc-editor.org/rfc/rfc5054). This check does not send the password over the network.
+The encryption keys depend on the password. Thus, an attacker who does not know the password cannot get between the two sides of the connection.
+
+The Client also remembers the key of each Host and each Router. If the key changes, the Client does not connect and shows a warning.
