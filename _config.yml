@@ -17,6 +17,8 @@ kramdown:
   syntax_highlighter: rouge
 
 # Build settings
+sass:
+  style: compressed
 plugins:
   - jekyll-feed
   - jekyll-sitemap
