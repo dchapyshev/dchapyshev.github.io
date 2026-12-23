@@ -7,9 +7,11 @@ title: Third-party components
 |--------------------------|---------------------------------------------------|----------------------------------------------------------|
 | asio                     | Boost Software License 1.0                        | https://github.com/chriskohlhoff/asio                    |
 | curl                     | Curl License (MIT-based)                          | https://github.com/curl/curl                             |
+| dav1d                    | BSD 2-Clause License                              | https://code.videolan.org/videolan/dav1d                 |
 | enet                     | MIT License                                       | https://github.com/lsalzman/enet                         |
 | googletest               | BSD 3-Clause License                              | https://github.com/google/googletest                     |
 | icu                      | ICU License                                       | https://github.com/unicode-org/icu                       |
+| libaom                   | BSD 2-Clause License                              | https://aomedia.googlesource.com/aom                     |
 | libvpx                   | BSD 3-Clause License                              | https://github.com/webmproject/libvpx                    |
 | libvterm                 | MIT License                                       | https://www.leonerd.org.uk/code/libvterm/                |
 | libwebm                  | BSD 3-Clause License                              | https://github.com/webmproject/libwebm                   |
