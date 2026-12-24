@@ -1,0 +1,224 @@
+{
+  "format": 1,
+  "version": "3.10.0",
+  "channel": "alpha",
+  "description": "Aspia 3.10.0 alpha release.",
+  "path": "https://github.com/dchapyshev/aspia/releases/download/v3.10.0",
+  "packages": {
+    "host": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.10.0-x86_64.msi",
+            "sha256": "fd9cb2d2e0d3e359086e7267e28cd9d779011c5aea6501fbbe8aa9f1933d424c"
+          }
+        ],
+        "x86": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.10.0-x86.msi",
+            "sha256": "e9405e1e300492782316cfccdf34d6613f871ec981cd112f060abed53928af68"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-host-3.10.0-arm64.msi",
+            "sha256": "70a9b86dea9bca9345adc93d5b946afe67645b924116b573bc8813da7a3929b0"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-host-3.10.0-x86_64.deb",
+            "sha256": "449c44e9e44822e785fd938d2466e4671f8f0feff2990350a1ff487ec2d188f2"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-host-3.10.0-x86_64.rpm",
+            "sha256": "88c52ec647e7e6732f0e5ee141f715cb7c5b0d68b6f929b9f618c81143616d8a"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-host-3.10.0-arm64.deb",
+            "sha256": "21385af1ea3e9a4bda7ce0be774f1d73a666d3a2bac9f34ec15ed89ab12c5281"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-host-3.10.0-arm64.rpm",
+            "sha256": "e0a162c7ca2c05f506bbd4e0f2cba057ecc965044a6d36ba5a55a90ba5233398"
+          }
+        ]
+      },
+      "macosx": {
+        "x86_64": [
+          {
+            "format": "pkg",
+            "file": "aspia-host-3.10.0-universal.pkg",
+            "sha256": "c7daa0043cafc657a0a1e12befc5a7c5ed2f5e485578aa28afeb4430aa6a279c"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "pkg",
+            "file": "aspia-host-3.10.0-universal.pkg",
+            "sha256": "c7daa0043cafc657a0a1e12befc5a7c5ed2f5e485578aa28afeb4430aa6a279c"
+          }
+        ]
+      }
+    },
+    "client": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-client-3.10.0-x86_64.msi",
+            "sha256": "1ffc15094c29b0832b5d0cbd33047b0fefe3dcb4824339c19f64cc96a3bcb22f"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-client-3.10.0-arm64.msi",
+            "sha256": "d027d1da30c1a07edb0cbba51bcff9fc874924d0df561a1a445c4162a9e4b203"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-client-3.10.0-x86_64.deb",
+            "sha256": "553cf61df8cce2857c71464a835a08779ddce3fdf92c56f1e3bef418d53cc1e1"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-client-3.10.0-x86_64.rpm",
+            "sha256": "ce813c4d694af7662850bb2c1cc865d17deb3096faf45b0c5957c7b59ee68687"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-client-3.10.0-arm64.deb",
+            "sha256": "58486c3c74586243c7efd06d94fac7b1dcf1f58fbc81a0830a996113f6900ee6"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-client-3.10.0-arm64.rpm",
+            "sha256": "900d3cb671131f7c222e3e0b8a6a5f4f7307f40e646f8c6342efa3da9bf66e35"
+          }
+        ]
+      },
+      "macosx": {
+        "x86_64": [
+          {
+            "format": "pkg",
+            "file": "aspia-client-3.10.0-universal.pkg",
+            "sha256": "6f2ac901aa0b9bbef2bd8b2ee0e6df3616004811fda2503cd720e07460ffa159"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "pkg",
+            "file": "aspia-client-3.10.0-universal.pkg",
+            "sha256": "6f2ac901aa0b9bbef2bd8b2ee0e6df3616004811fda2503cd720e07460ffa159"
+          }
+        ]
+      }
+    },
+    "router": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-router-3.10.0-x86_64.msi",
+            "sha256": "e5d5804e69398f1af4f744191d3f8f00b43ea6e9bed11250b4ddb70525891ee8"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-router-3.10.0-arm64.msi",
+            "sha256": "d74b2d9d6c775eccf815ff673d50ef83865c74569008e2654bfa640311f0fb1e"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-router-3.10.0-x86_64.deb",
+            "sha256": "aaecf0ea098d39c4797731bccbba5715a6ee03f5280c4e9e6738ba4296748b37"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-router-3.10.0-x86_64.rpm",
+            "sha256": "7a6578b65c68cbac3459f6e7f66b035573f68e80f90b5b364e7decfc67b37154"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-router-3.10.0-arm64.deb",
+            "sha256": "93672284b2c3f9e86e1d848d028ab29d3db0ffba5ad5e49613abafea3533a713"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-router-3.10.0-arm64.rpm",
+            "sha256": "2a74f47646d1737933fd17735a3c8bece3f7a962666f50b91ba33e3602587ae2"
+          }
+        ]
+      }
+    },
+    "relay": {
+      "windows": {
+        "x86_64": [
+          {
+            "format": "msi",
+            "file": "aspia-relay-3.10.0-x86_64.msi",
+            "sha256": "e34a6f53665ea28a580a5aa5c4acaa50dfa6fcf4aa79f26906d8d39ae88e6890"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "msi",
+            "file": "aspia-relay-3.10.0-arm64.msi",
+            "sha256": "f9317d579040a61c6383b4da3291dd5c15db5f437db04f78ca0b4860069d1892"
+          }
+        ]
+      },
+      "linux": {
+        "x86_64": [
+          {
+            "format": "deb",
+            "file": "aspia-relay-3.10.0-x86_64.deb",
+            "sha256": "6a20345ad238b60e909e119df73dfdda3848ff960d76178e7bf1f9ea019b4376"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-relay-3.10.0-x86_64.rpm",
+            "sha256": "5ce99a9e9bfd982a1a9bb79460cbc029806da1f35548807298fc745b3bf9f987"
+          }
+        ],
+        "arm64": [
+          {
+            "format": "deb",
+            "file": "aspia-relay-3.10.0-arm64.deb",
+            "sha256": "112597e7f74ddc586a7a966288a5bb73e318a5cd7bccaf3bb002ec0c55f43dec"
+          },
+          {
+            "format": "rpm",
+            "file": "aspia-relay-3.10.0-arm64.rpm",
+            "sha256": "0d966fc53c76f2d44397d8a12233a39bfb3e68f6ae63a0fe112626a47d6c3cd4"
+          }
+        ]
+      }
+    }
+  }
+}
