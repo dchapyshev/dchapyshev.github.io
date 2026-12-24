@@ -7,6 +7,29 @@ The change log for versions 2.x is available [here](/changelog-2.x).
 
 The change log for versions 1.x is available [here](/changelog-1.x).
 
+### Version 3.10.1 (Dec 24, 2026)
+
+**Common**
+
+  * Added support for the AV1 video codec.
+  * Reduced the size of the installation packages.
+  * Fixed the connection failure when the name of the computer is too long.
+  * Linux: added support for SUSE and openSUSE.
+  * macOS: macOS 14.4 or newer is now required.
+
+**Host**
+
+  * Linux: fixed a possible crash when the graphical session ends.
+
+**Client**
+
+  * Added volume control for the sound of the remote computer.
+  * Added the "Event Details" window to the "Access Log" section.
+  * "File Transfer" now shows the amount of transferred data and the connection type.
+  * The size and position of separate session windows, except remote desktop windows, are now kept.
+  * Profiles are now shown as a list on the "Profiles" tab.
+  * Fixed wrong progress and speed in "File Transfer".
+
 ### Version 3.9.3 (Dec 16, 2026)
 
 **Common**
