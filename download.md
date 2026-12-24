@@ -48,3 +48,20 @@ DEB packages are for Ubuntu and Debian, RPM packages for RHEL and compatible dis
 | --- | --- |
 | Client | [Download](https://github.com/dchapyshev/aspia/releases/latest#client/android/arm64/apk) |
 | Host | [Download](https://github.com/dchapyshev/aspia/releases/latest#host/android/arm64/apk) |
+
+<br/>
+
+## Update channels
+
+{% comment %}The versions are the "latest" targets of the update channels. Liquid cannot parse JSON, so they are cut out of the text.{% endcomment %}
+{% assign channels = "stable,beta,alpha" | split: "," %}
+
+| Channel | Current version |
+| --- | --- |
+{%- for channel in channels %}
+{%- capture rules %}{% include_relative updates/{{ channel }}.json %}{% endcapture %}
+{%- if rules contains '"latest"' %}
+{%- assign latest = rules | remove: " " | split: '"latest":"' | last | split: '"' | first %}
+| {{ channel | capitalize }} | [{{ latest }}](https://github.com/dchapyshev/aspia/releases/tag/v{{ latest }}) |
+{%- endif %}
+{%- endfor %}
